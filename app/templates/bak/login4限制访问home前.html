@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _('登录') }}{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="rectangle-notch">
+        <a href="{{ url_for('routes.register') }}" class="rectangle-notch-text">{{ _('注册') }}</a>
+    </div>
+
+    <h1>{{ _('登录') }}</h1>
+
+    <form method="POST" action="{{ url_for('routes.login') }}">
+        {{ form.hidden_tag() }}
+
+        <div class="form-group">
+            {{ form.username_or_email.label(class="form-label") }}
+            {{ form.username_or_email(class="form-control") }}
+            {% for error in form.username_or_email.errors %}
+                <div class="error-message text-orange">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.password.label }}
+            {{ form.password(class="form-control") }}
+            {% for error in form.password.errors %}
+                <div class="error-message text-orange">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-links mt-3">
+            <a href="{{ url_for('routes.reset_password') }}" class="text-right">{{ _('忘记密码') }} <br> &nbsp;<br></a>
+        </div>
+
+        <!-- <div class="form-links mt-3">
+          <br>
+        </div> -->
+
+        <div class="form-group">
+            {{ form.submit(class="btn btn-primary btn-fullwidth") }}
+        </div>
+    </form>
+
+    <div class="form-links d-flex justify-content-between mt-3">
+        <a href="{{ url_for('routes.register') }}">{{ _('没有账号？注册') }}</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/change_language.js') }}"></script>
+<script src="{{ url_for('static', filename='js/show_floatingbar.js') }}"></script>
+<script src="{{ url_for('static', filename='js/validate_email.js') }}"></script>
+<script src="{{ url_for('static', filename='js/show_password.js') }}"></script>
+{% endblock %}

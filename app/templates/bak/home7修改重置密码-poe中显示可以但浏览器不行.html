@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>主页</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main_style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home_style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="logo-container">
+        <span class="silver">Ac</span><span class="orange">chart</span>
+    </div>
+
+    {% if current_user.is_authenticated %}
+        <div class="user-menu">
+            <img src="{{ url_for('static', filename='images/user_icon.png') }}" alt="User Icon">
+            <button>{{ current_user.username }}</button>
+            <div class="user-menu-content">
+                {% if current_user.username == 'admin' %}
+                    <a href="{{ url_for('routes.admin_balance') }}">{{ _('管理余额') }}</a>
+                {% endif %}
+                <a href="{{ url_for('routes.balance') }}">{{ _('我的余额') }}</a>
+                <a href="{{ url_for('routes.logout') }}">{{ _('登出') }}</a>
+            </div>
+        </div>
+    {% endif %}
+</header>
+
+<nav id="navigation-bar">
+    <ul>
+        <li><a href="#" id="home-link">我的主页</a></li>
+        <li><a href="#">亚马逊测卡</a></li>
+        <li><a href="#">Lowes测卡</a></li>
+        <li><a href="#">沃尔玛测卡</a></li>
+        <li><a href="#">PUBG MOBILE测码</a></li>
+        <li><a href="#">Bestbuy测卡</a></li>
+        <li>
+            <a href="#">余额管理</a>
+            <ul>
+                <li><a href="#" id="my-balance-link">{{ _('我的余额') }}</a></li>
+                <li><a href="#">充值记录</a></li>
+                <li><a href="#">支付明细</a></li>
+            </ul>
+        </li>
+        <li>
+            <a href="#">会员中心</a>
+            <ul>
+                <li><a href="#" id="reset-password-link">{{ _('重置密码') }}</a></li>
+                <li><a href="#">IP管理</a></li>
+                <li><a href="#">登录日志</a></li>
+            </ul>
+        </li>
+    </ul>
+</nav>
+
+<main id="main-content">
+    <div id="home-page-content">
+        <div class="flash-message" id="flash-message">
+            Sorry, The bonus points provided upon registration are insufficient for the next visit, please contact the administrator at：<a href="mailto:service_acchart@hotmail.com?subject=Balance%20Inquiry">service_acchart@hotmail.com</a>
+        </div>
+
+        <div class="product-list">
+            <div class="product-card">
+                <h3>亚马逊测卡</h3>
+                <a href="#" class="flash-link">查看详情</a>
+            </div>
+            <!-- 更多的产品卡片... -->
+        </div>
+    </div>
+</main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const flashMessage = document.getElementById('flash-message');
+        const flashLinks = document.querySelectorAll('.flash-link');
+        const userMenuButton = document.querySelector('.user-menu button');
+        const userMenuContent = document.querySelector('.user-menu-content');
+        const mainContent = document.getElementById('main-content');
+        const homePageContent = document.getElementById('home-page-content');
+        const homeLink = document.getElementById('home-link');
+        const myBalanceLink = document.getElementById('my-balance-link');
+        const resetPasswordLink = document.getElementById('reset-password-link');
+
+        document.body.addEventListener('click', function(event) {
+            if (flashMessage.style.display === 'block' && !event.target.closest('a')) {
+                flashMessage.style.display = 'none';
+            }
+
+            if (userMenuContent.classList.contains('show') && !event.target.closest('.user-menu')) {
+                userMenuContent.classList.remove('show');
+            }
+        });
+
+        flashLinks.forEach(link => {
+            link.addEventListener('click', function(event) {
+                event.preventDefault();
+                flashMessage.style.display = 'block';
+            });
+        });
+
+        userMenuButton.addEventListener('click', function(event) {
+            event.stopPropagation();
+            userMenuContent.classList.toggle('show');
+        });
+
+        homeLink.addEventListener('click', function(event) {
+            event.preventDefault();
+            mainContent.innerHTML = homePageContent.innerHTML;
+        });
+
+        myBalanceLink.addEventListener('click', function(event) {
+            event.preventDefault();
+            fetch('{{ url_for("routes.balance") }}')
+                .then(response => response.text())
+                .then(data => {
+                    mainContent.innerHTML = data;
+                    // 需要在新的内容加载后重新附加事件监听器
+                    attachBalanceEventListeners();
+                })
+                .catch(error => console.error('Error loading balance:', error));
+        });
+
+        resetPasswordLink.addEventListener('click', function(event) {
+            event.preventDefault();
+            fetch('{{ url_for("routes.reset_password") }}')
+                .then(response => response.text())
+                .then(data => {
+                    mainContent.innerHTML = data;
+                })
+                .catch(error => console.error('Error loading reset password:', error));
+        });
+
+        function attachBalanceEventListeners() {
+            const amountOptions = document.querySelectorAll('.amount');
+            const paymentMethods = document.querySelectorAll('.payment-methods img');
+
+            amountOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    amountOptions.forEach(opt => opt.classList.remove('selected'));
+                    option.classList.add('selected');
+                });
+            });
+
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', function() {
+                    paymentMethods.forEach(mth => mth.classList.remove('selected'));
+                    method.classList.add('selected');
+                });
+            });
+        }
+
+        // Initial setup to ensure event listeners are attached if balance page is already loaded
+        attachBalanceEventListeners();
+    });
+</script>
+</body>
+</html>

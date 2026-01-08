@@ -1,0 +1,137 @@
+
+  body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+  }
+  header {
+      width: 100%;
+      background-color: #f8f9fa;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+  }
+  .logo-container {
+      font-size: 24px;
+      font-weight: bold;
+  }
+  .user-menu {
+      position: relative;
+      margin-right: 20px; /* 向左移动 */
+  }
+  .user-menu img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+  }
+  .user-menu button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      margin-left: 10px;
+  }
+  .user-menu-content {
+      display: none;
+      position: absolute;
+      background-color: #f9f9f9;
+      box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+      z-index: 1;
+      right: 0;
+      top: 100%;
+      min-width: 150px;
+      transform: translateX(-20px); /* 向左移动 */
+  }
+  .user-menu-content.show {
+      display: block;
+  }
+  .user-menu-content a {
+      color: black;
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+  }
+  .user-menu-content a:hover {
+      background-color: #f1f1f1;
+  }
+  nav {
+      width: 200px;
+      background-color: #343a40;
+      color: white;
+      position: fixed;
+      top: 60px; /* 侧边栏距离顶部的距离 */
+      left: 0;
+      height: calc(100% - 60px); /* 减去页头的高度 */
+      overflow: auto;
+  }
+  nav ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+  }
+  nav li {
+      padding: 10px;
+      text-align: left;
+  }
+  nav li a {
+      color: white;
+      text-decoration: none;
+      display: block;
+  }
+  nav li a:hover {
+      background-color: #495057;
+  }
+  nav li ul {
+      display: none;
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+  }
+  nav li:hover ul {
+      display: block;
+  }
+  nav li ul li {
+      padding-left: 20px;
+  }
+  main {
+      margin-left: 200px; /* 侧边栏的宽度 */
+      padding: 80px 20px 20px; /* 包括顶部的页头高度 */
+  }
+  .product-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+  }
+  .product-card {
+      width: calc(33.33% - 20px);
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      text-align: center;
+  }
+  .product-card h3 {
+      font-size: 16px;
+      margin: 10px 0;
+  }
+  .product-card a {
+      color: #007bff;
+      text-decoration: none;
+  }
+  .product-card a:hover {
+      text-decoration: underline;
+  }
+  .flash-message {
+      background-color: #ffeb3b;
+      padding: 10px;
+      border: 1px solid #fdd835;
+      margin: 10px 0;
+      border-radius: 5px;
+      text-align: center;
+      display: none;
+  }

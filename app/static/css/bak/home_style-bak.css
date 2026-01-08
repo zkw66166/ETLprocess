@@ -1,0 +1,37 @@
+.user-menu {
+    display: flex;
+    align-items: center;
+    position: relative; /* 使得 .user-menu-content 能在相对于 .user-menu 定位 */
+}
+
+.user-menu img {
+    width: 20px;
+    height: 20px;
+    margin-right: 1px;
+}
+
+.user-menu-content {
+    display: none;
+    position: absolute; /* 使得 .user-menu-content 能够相对于 .user-menu 定位 */
+    top: 100%; /* 放置在 .user-menu 下面 */
+    left: 0;
+    background-color: white;
+    border: 1px solid #ccc;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+}
+
+.user-menu-content.show {
+    display: block;
+}
+
+.user-menu-content a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+}
+
+.user-menu-content a:hover {
+    background-color: #f1f1f1;
+}

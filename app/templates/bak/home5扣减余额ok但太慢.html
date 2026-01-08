@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="{{ g.locale }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home_style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <span class="silver">Ac</span><span class="orange">cha</span><span class="silver">rt</span>
+        </div>
+
+        {% if current_user.is_authenticated %}
+            <div class="user-menu">
+                <button class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    {{ current_user.username }}
+                </button>
+                <div class="user-menu-content">
+                    <a href="{{ url_for('routes.balance') }}">我的余额</a>
+                    <a href="{{ url_for('routes.logout') }}">登出</a>
+                </div>
+            </div>
+        {% endif %}
+    </header>
+
+    <!-- <nav id="navigation-bar">
+        <a href="#" onclick="loadIframe('http://47.238.250.240:9200/CardScraper-html/'); return false;">Acchart</a>
+    </nav> -->
+    <nav id="navigation-bar">
+      <h3>Sorry, your current balance is insufficient, please contact the administrato：service_acchart@hotmail.com<h3>
+    </nav>
+
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    {% if current_user.is_authenticated %}
+        <form action="{{ url_for('routes.deduct_balance') }}" method="get" style="text-align: center; margin-top: 20px;">
+            <button type="submit">Test Balance</button>
+        </form>
+    {% endif %}
+
+    <main>
+        <iframe id="content-frame" src=""></iframe>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/change_language.js') }}"></script>
+    <script>
+        function loadIframe(url) {
+            document.getElementById('content-frame').src = url;
+            document.getElementById('navigation-bar').style.display = 'none';
+            document.getElementById('content-frame').style.height = 'calc(100vh - 80px)';
+        }
+
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const userMenuButton = document.querySelector('.user-menu button');
+            const userMenuContent = document.querySelector('.user-menu-content');
+
+            if (userMenuButton) {
+                userMenuButton.addEventListener('click', () => {
+                    userMenuContent.classList.toggle('show');
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!userMenuButton.contains(e.target) && !userMenuContent.contains(e.target)) {
+                        userMenuContent.classList.remove('show');
+                    }
+                });
+            }
+        });
+
+        function changeLanguage(lang) {
+            console.log('Language changed to:', lang);
+        }
+    </script>
+</body>
+</html>

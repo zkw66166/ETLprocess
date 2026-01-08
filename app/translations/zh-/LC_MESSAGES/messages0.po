@@ -1,0 +1,187 @@
+# Chinese translations for PROJECT.
+# Copyright (C) 2024 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2024.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2024-06-30 22:26+0800\n"
+"PO-Revision-Date: 2024-06-30 22:26+0800\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.15.0\n"
+
+#: email.py:7
+msgid "您的验证码"
+msgstr "Your verification code"
+
+#: email.py:8
+msgid "您的验证码是：{code}。此验证码在2分钟内有效。"
+msgstr "Your verification code is: {code}. This code is valid for 2 minutes."
+
+#: email.py:17
+msgid "成功发送邮件到 {to}"
+msgstr "Successfully sent email to {to}"
+
+#: email.py:20
+msgid "发送邮件时出错: {error}"
+msgstr "Error sending email: {error}"
+
+#: forms.py:8
+msgid "用户名"
+msgstr "Username"
+
+#: forms.py:9 forms.py:38
+msgid "邮箱"
+msgstr "Email"
+
+#: forms.py:10 forms.py:34
+msgid "密码"
+msgstr "Password"
+
+#: forms.py:11
+msgid "确认密码"
+msgstr "Confirm Password"
+
+#: forms.py:12
+msgid "国家代码"
+msgstr "Country Code"
+
+#: forms.py:13
+msgid "+1加拿大"
+msgstr "+1 Canada"
+
+#: forms.py:13
+msgid "+1美国"
+msgstr "+1 USA"
+
+#: forms.py:13
+msgid "+86中国大陆"
+msgstr "+86 China Mainland"
+
+#: forms.py:14
+msgid "+852香港"
+msgstr "+852 Hong Kong"
+
+#: forms.py:14
+msgid "+886台湾"
+msgstr "+886 Taiwan"
+
+#: forms.py:14
+msgid "+84越南"
+msgstr "+84 Vietnam"
+
+#: forms.py:15
+msgid "+82韩国"
+msgstr "+82 South Korea"
+
+#: forms.py:15
+msgid "+81日本"
+msgstr "+81 Japan"
+
+#: forms.py:15
+msgid "+65新加坡"
+msgstr "+65 Singapore"
+
+#: forms.py:16
+msgid "+60马来西亚"
+msgstr "+60 Malaysia"
+
+#: forms.py:16
+msgid "+91印度"
+msgstr "+91 India"
+
+#: forms.py:16
+msgid "+92巴基斯坦"
+msgstr "+92 Pakistan"
+
+#: forms.py:18
+msgid "手机号"
+msgstr "Phone Number"
+
+#: forms.py:19 forms.py:39
+msgid "验证码"
+msgstr "Verification Code"
+
+#: forms.py:20 routes.py:55 templates/base.html:17
+msgid "注册"
+msgstr "Register"
+
+#: forms.py:25
+msgid "该用户名已被使用，请选择其他用户名。"
+msgstr "This username is already taken, please choose another."
+
+#: forms.py:30
+msgid "该邮箱已被注册，请使用其他邮箱。"
+msgstr "This email is already registered, please use another."
+
+#: forms.py:33
+msgid "用户名或邮箱"
+msgstr "Username or Email"
+
+#: forms.py:35 routes.py:35 templates/base.html:16
+msgid "登录"
+msgstr "Login"
+
+#: forms.py:40
+msgid "新密码"
+msgstr "New Password"
+
+#: forms.py:41 routes.py:84
+msgid "重置密码"
+msgstr "Reset Password"
+
+#: routes.py:32
+msgid "该用户名或邮箱未注册。"
+msgstr "This username or email is not registered."
+
+#: routes.py:34
+msgid "登录失败。请检查用户名/邮箱和密码。"
+msgstr "Login failed. Please check username/email and password."
+
+#: routes.py:51
+msgid "您的账户已创建！现在您可以登录了。"
+msgstr "Your account has been created! You can now log in."
+
+#: routes.py:54 routes.py:83
+msgid "验证码无效或已过期。"
+msgstr "The verification code is invalid or has expired."
+
+#: routes.py:65 templates/base.html:12
+msgid "主页"
+msgstr "Home"
+
+#: routes.py:80
+msgid "您的密码已重置！现在您可以登录了。"
+msgstr "Your password has been reset! You can now log in."
+
+#: routes.py:105
+msgid "验证码已发送。"
+msgstr "Verification code sent."
+
+#: routes.py:128
+msgid "语言已切换"
+msgstr "Language has been switched"
+
+#: routes.py:129
+msgid "语言切换失败"
+msgstr "Failed to switch language"
+
+#: templates/base.html:14
+msgid "登出"
+msgstr "Logout"
+
+#: login.html:45
+msgid "发送验证码"
+msgstr "Send Verfication Code"
+
+#: reset_password.html:18
+msgid "发送验证码"
+msgstr "Send Verfication Code"

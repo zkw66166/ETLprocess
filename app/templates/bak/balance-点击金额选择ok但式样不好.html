@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的余额</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main_style.css') }}">
+    <style>
+        .balance-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+        .balance-container h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .balance-container p {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+        .amount-options, .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .amount, .payment-methods img {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .amount.selected, .payment-methods img.selected {
+            background-color: #007bff;
+            color: #fff;
+            border-color: #007bff;
+        }
+        .payment-methods img {
+            width: 100px;
+            height: 50px;
+            object-fit: contain;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            background-color: #007bff;
+            color: #fff;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="balance-container">
+            <h1>余额管理 / 充值余额</h1>
+            <p>当前余额：{{ current_user.balance }}</p>
+            <p>全部可用于测试礼品卡消费</p>
+            <p>有任何问题联系客服 service_acchart@hotmail.com</p>
+
+            <h1>选择充值金额</h1>
+            <div class="amount-options">
+                <div class="amount" onclick="selectAmount(this, 1000, 10)">1000 点数 - 10 元</div>
+                <div class="amount" onclick="selectAmount(this, 5000, 50)">5000 点数 - 50 元</div>
+                <div class="amount" onclick="selectAmount(this, 10000, 100)">10000 点数 - 100 元</div>
+                <div class="amount" onclick="selectAmount(this, 50000, 500)">50000 点数 - 500 元</div>
+                <div class="amount" onclick="selectAmount(this, 110000, 1000)">110000 点数 - 1000 元</div>
+                <div class="amount" onclick="selectAmount(this, 230000, 2000)">230000 点数 - 2000 元</div>
+                <div class="amount" onclick="selectAmount(this, 600000, 5000)">600000 点数 - 5000 元</div>
+                <div class="amount" onclick="selectAmount(this, 1300000, 10000)">1300000 点数 - 10000 元</div>
+            </div>
+
+            <h1>选择支付方式</h1>
+            <div class="payment-methods">
+                <img src="{{ url_for('static', filename='images/alipay.png') }}" alt="Alipay" onclick="selectPaymentMethod(this, 'Alipay')">
+                <img src="{{ url_for('static', filename='images/wechat.png') }}" alt="WeChat Pay" onclick="selectPaymentMethod(this, 'WeChat Pay')">
+            </div>
+            <p>1. 支付宝支付，如果出现无法跳转请切回国内VPN；<br>
+               2. Binance支付时，请使用香港VPN。</p>
+            <button onclick="recharge()">立即充值</button>
+        </div>
+    </main>
+
+    <script>
+        function selectAmount(element, points, price) {
+            document.querySelectorAll('.amount').forEach(function(el) {
+                el.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            console.log(`选定金额: ${points}点数, ${price}元`);
+        }
+
+        function selectPaymentMethod(element, method) {
+            document.querySelectorAll('.payment-methods img').forEach(function(el) {
+                el.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            console.log(`选定支付方式: ${method}`);
+        }
+
+        function recharge() {
+            const selectedAmount = document.querySelector('.amount.selected');
+            const selectedPaymentMethod = document.querySelector('.payment-methods img.selected');
+            if (selectedAmount && selectedPaymentMethod) {
+                alert('充值成功！');
+            } else {
+                alert('请选择充值金额和支付方式');
+            }
+        }
+    </script>
+</body>
+</html>

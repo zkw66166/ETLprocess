@@ -1,0 +1,5 @@
+cd C:\Downloads\myFlask9\project119\excelPaser
+venv\scripts\activate
+pause
+python excelETL.py
+pause

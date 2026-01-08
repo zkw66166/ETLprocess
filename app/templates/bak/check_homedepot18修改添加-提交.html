@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homedepot测卡</title>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 95%;
+            margin: 20px auto;
+            background-color: #ffffff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .header .breadcrumbs {
+            font-size: 16px;
+            color: #fff;
+        }
+        .header .contact {
+            font-size: 16px;
+            color: #fff;
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ccc;
+            margin-bottom: 20px;
+        }
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-bottom: none;
+            cursor: pointer;
+            background-color: #f9f9f9;
+            font-size: 14px;
+        }
+        .tab.active {
+            background-color: #4caf50;
+            color: #fff;
+        }
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .stat {
+            flex: 1 1 calc(16.66% - 10px); /* 默认每行显示6个卡 */
+            text-align: center;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin: 5px;
+            font-size: 12px;
+            box-sizing: border-box;
+        }
+        .stat span {
+            font-size: 18px;
+        }
+        .buttons {
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: 20px;
+        }
+        .buttons button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+            font-size: 14px;
+        }
+        .buttons .add { background-color: #4caf50; color: #fff; }
+        .buttons .export { background-color: #2196f3; color: #fff; }
+        .buttons .clear { background-color: #f44336; color: #fff; }
+        .table-container {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+        th, td {
+            padding: 8px;
+            text-align: center;
+        }
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .stat {
+                flex: 1 1 calc(16.66% - 10px); /* 每行显示6个卡 */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stat {
+                flex: 1 1 calc(25% - 10px); /* 每行显示4个卡 */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stat {
+                flex: 1 1 calc(33.33% - 10px); /* 每行显示3个卡 */
+            }
+
+            .tab:nth-child(2),
+            .tab:nth-child(3),
+            .tab:nth-child(4),
+            .tab:nth-child(5) {
+                display: none;
+            }
+        }
+        select {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        /* 弹窗样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgb(0,0,0);
+            background-color: rgba(0,0,0,0.4);
+            padding-top: 60px;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 600px;
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        textarea {
+            width: 100%;
+            height: 200px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            resize: vertical;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+      <div class="container">
+        <div class="header">
+            <div class="breadcrumbs">测卡 / Homedepot测卡</div>
+            <div class="contact">
+                <span id="username">andy647</span> |
+                <span>service_acchart@hotmail.com</span>
+            </div>
+        </div>
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab(0)">Homedepot测卡</div>
+            <div class="tab" onclick="switchTab(1)">Bestbuy测卡</div>
+            <div class="tab" onclick="switchTab(2)">沃尔玛测卡</div>
+            <div class="tab" onclick="addTab()">+</div>
+        </div>
+
+        <!-- 统计标签 -->
+        <!-- <button onclick="fetchStats()">显示统计信息</button> -->
+
+        <div class="stats">
+            <div class="stat">
+                总金额<br>
+                <span id="totalBalance" style="color: #4caf50;">0</span><br>
+                <!-- <a href="#" style="text-decoration: none; color: #2196f3;">充值</a> -->
+            </div>
+            <div class="stat">
+                查询进度<br>
+                <span id="queryProgress">0/0</span>
+            </div>
+            <div class="stat">
+                正常数量<br>
+                <span id="normalCount" style="color: #4caf50;">0</span>
+            </div>
+            <div class="stat">
+                已被兑换数量<br>
+                <span id="redeemedCount" style="color: #f44336;">0</span>
+            </div>
+            <div class="stat">
+                未知数量<br>
+                <span id="suspiciousCount" style="color: #ff9800;">0</span>
+            </div>
+            <div class="stat">
+                无效数量<br>
+                <span id="invalidCount">0</span>
+            </div>
+        </div>
+        <div class="buttons">
+            <button class="add" onclick="openModal()">添加</button>
+            <button class="export" onclick="exportItems()">导出</button>
+            <button class="clear" onclick="clearItems()">清空</button>
+            <!-- <button onclick="fetchAndDisplayData()">刷新</button> -->
+            <button class="button" id="query-button">刷新</button>
+            <div style="margin-left: auto;">
+                <select id="filter">
+                    <option value="all">全部</option>
+                    <option value="查询中">查询中</option>
+                    <option value="正常">正常</option>
+                    <option value="无效">无效</option>
+                    <option value="已被兑换">已被兑换</option>
+                    <option value="未知">未知</option>
+                </select>
+                <button class="button" onclick="filterTable()">查询</button>
+            </div>
+        </div>
+        <div class="table-container">
+            <table id="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>用户</th>
+                        <th>卡号</th>
+                        <th>Pin</th>
+                        <th>国家</th>
+                        <th>结果</th>
+                        <th>余额</th>
+                        <th>查询时间</th>
+                        <th>完成时间</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <!-- 数据行将被插入到这里 -->
+                </tbody>
+            </table>
+        </div>
+        <div class="footer">
+
+            <div>共 <span id="rowCount">0</span> 条 | 一页最多显示20条</div>
+            <div>
+                <button onclick="prevPage()">前一页</button>
+                <span id="currentPage">1</span>/<span id="totalPages">1</span>页
+                <button onclick="nextPage()">下一页</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 弹窗 -->
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>添加卡号信息</h2>
+            <textarea id="cardInput" placeholder="每行一个卡号和一个pin，卡号和pin之间用空格隔开，不能有空行。"></textarea>
+            <button onclick="submitCards()">提交</button>
+            <div id="message"></div>
+        </div>
+    </div>
+
+    <!-- 引入 SheetJS 库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
+
+    <script>
+        function switchTab(index) {
+            var tabs = document.getElementsByClassName('tab');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            tabs[index].classList.add('active');
+        }
+
+        function addTab() {
+            alert('无法添加新标签页');
+        }
+
+        function openModal() {
+            document.getElementById('myModal').style.display = "block";
+        }
+
+        function closeModal() {
+            document.getElementById('myModal').style.display = "none";
+        }
+
+        function addItem() {
+            openModal();
+        }
+
+        function exportItems() {
+            var table = document.getElementById('data-table');
+            var username = document.getElementById('username').textContent;
+            var pageTitle = document.title;
+            var now = new Date();
+            var datetime = now.getFullYear() + '-' +
+                           ('0' + (now.getMonth() + 1)).slice(-2) + '-' +
+                           ('0' + now.getDate()).slice(-2) + ' ' +
+                           ('0' + now.getHours()).slice(-2) + '-' +
+                           ('0' + now.getMinutes()).slice(-2) + '-' +
+                           ('0' + now.getSeconds()).slice(-2);
+            var filename = username + ' ' + pageTitle + ' ' + datetime + '.xlsx';
+
+            var workbook = XLSX.utils.table_to_book(table, {sheet: "Sheet1"});
+            XLSX.writeFile(workbook, filename);
+        }
+
+
+        function clearItems() {
+            var tableBody = document.getElementById('table-body');
+            if (confirm("您确定要清空所有数据吗？")) {
+            tableBody.innerHTML = '';
+            // alert('已清空所有条目');
+          }
+        }
+
+
+        function submitCards() {
+            var input = document.getElementById('cardInput').value;
+            var lines = input.split('\n');
+            var isValid = true;
+            var message = '';
+
+            lines.forEach(function(line, index) {
+                var parts = line.trim().split(/\s+/);
+                if (parts.length !== 2) {
+                    isValid = false;
+                    message += `格式错误在第 ${index + 1} 行: ${line}<br>`;
+                    return;
+                }
+
+                var cardNumber = parts[0];
+                var pin = parts[1];
+
+                if (!/^\d{10,20}$/.test(cardNumber)) {
+                    isValid = false;
+                    message += `卡号错误在第 ${index + 1} 行: ${cardNumber}<br>`;
+                }
+                if (!/^\d{3,6}$/.test(pin)) {
+                    isValid = false;
+                    message += `PIN错误在第 ${index + 1} 行: ${pin}<br>`;
+                }
+            });
+
+            if (isValid) {
+                // message = '提交成功';
+                if (confirm("您确定要提交吗？")) {
+                  fetchAndDisplayData();
+                  fetchStats()
+                  closeModal()
+              }
+            }
+
+            document.getElementById('message').innerHTML = message;
+        }
+
+
+        function updateRowCount() {
+            var rows = document.querySelectorAll('tbody tr');
+            var visibleRowCount = 0;
+
+            rows.forEach(function(row) {
+                if (row.style.display !== 'none') {
+                    visibleRowCount++;
+                }
+            });
+
+            document.getElementById('rowCount').innerText = visibleRowCount;
+        }
+
+        // Initial row count update
+        updateRowCount();
+
+        // 新增的函数，用于从数据库获取数据并显示在表格中
+
+        let currentPage = 1;
+        const rowsPerPage = 20;
+        let totalPages = 1;
+        let data = [];
+
+        function fetchAndDisplayData() {
+            console.log('Fetching data...');
+            fetch('/fetch_data')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(fetchedData => {
+                    console.log('Data received:', fetchedData);
+                    data = fetchedData;
+                    totalPages = Math.ceil(data.length / rowsPerPage);
+                    document.getElementById('rowCount').textContent = data.length;
+                    document.getElementById('totalPages').textContent = totalPages;
+                    displayPage(1);
+                })
+                .catch(error => {
+                    console.error('Error fetching data:', error);
+                });
+        }
+
+        function displayPage(page) {
+            currentPage = page;
+            document.getElementById('currentPage').textContent = currentPage;
+
+            const tableBody = document.getElementById('table-body');
+            tableBody.innerHTML = ''; // 清空表格内容
+
+            const start = (currentPage - 1) * rowsPerPage;
+            const end = start + rowsPerPage;
+            const pageData = data.slice(start, end);
+
+            pageData.forEach(row => {
+                const tr = document.createElement('tr');
+
+                const columns = ['ID', 'user', 'card', 'Pin', 'country', 'result', 'balance', 'query_time', 'completion_time'];
+                columns.forEach(column => {
+                    const td = document.createElement('td');
+                    td.textContent = row[column];
+                    tr.appendChild(td);
+                });
+
+                tableBody.appendChild(tr);
+            });
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                displayPage(currentPage - 1);
+            }
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                displayPage(currentPage + 1);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM fully loaded and parsed');
+            var fetchDataButton = document.getElementById('fetchDataButton');
+            if (fetchDataButton) {
+                console.log('Button found, attaching event listener');
+                fetchDataButton.addEventListener('click', fetchAndDisplayData);
+            } else {
+                console.error('Button with ID fetchDataButton not found.');
+            }
+        });
+
+//
+        function fetchStats() {
+            fetch('/stats')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(stats => {
+                    document.getElementById('totalBalance').textContent = stats.total_balance.toLocaleString();
+                    document.getElementById('queryProgress').textContent = `${stats.total_cards}/${stats.total_cards}`;
+                    document.getElementById('normalCount').textContent = stats.normal_count;
+                    document.getElementById('redeemedCount').textContent = stats.redeemed_count;
+                    document.getElementById('suspiciousCount').textContent = stats.suspicious_count;
+                    document.getElementById('invalidCount').textContent = stats.invalid_count;
+                })
+                .catch(error => {
+                    console.error('Error fetching stats:', error);
+                });
+        }
+
+//
+
+
+        //下拉筛选（直接从数据库中筛选）
+        function filterTable() {
+            let filterElement = document.getElementById('filter');
+            if (filterElement) {
+                let filterValue = filterElement.value;
+                console.log('查询条件:', filterValue);
+
+                // 使用 fetch 发送请求到 Flask 服务器
+                fetch(`/filter?filter=${encodeURIComponent(filterValue)}`)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        // 处理返回的数据
+                        let tableBody = document.getElementById('table-body');
+                        let rowCountElement = document.getElementById('rowCount');
+                        if (tableBody && rowCountElement) {
+                            tableBody.innerHTML = ''; // 清空之前的结果
+                            data.forEach(card => {
+                                let row = document.createElement('tr');
+                                row.innerHTML = `
+                                    <td>${card.id}</td>
+                                    <td>${card.user}</td>
+                                    <td>${card.card_number}</td>
+                                    <td>${card.pin}</td>
+                                    <td>${card.country}</td>
+                                    <td>${card.result}</td>
+                                    <td>${card.balance}</td>
+                                    <td>${card.query_time}</td>
+                                    <td>${card.completion_time}</td>
+                                `;
+                                tableBody.appendChild(row);
+                            });
+                            rowCountElement.textContent = data.length; // 更新行数
+                        } else {
+                            console.error('Element with id "table-body" or "rowCount" not found.');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        let tableBody = document.getElementById('table-body');
+                        let rowCountElement = document.getElementById('rowCount');
+                        if (tableBody && rowCountElement) {
+                            tableBody.innerHTML = `<tr><td colspan="9" style="color: red;">查询失败: ${error.message}</td></tr>`;
+                            rowCountElement.textContent = 0; // 查询失败时将行数设为0
+                        } else {
+                            console.error('Element with id "table-body" or "rowCount" not found.');
+                        }
+                    });
+            } else {
+                console.error('Element with id "filter" not found.');
+            }
+        }
+
+
+
+        // 确保在 DOM 完全加载后执行
+        // 确保在 DOM 完全加载后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // let currentPage = 1;
+
+            window.filterTable = function() {
+                let filterElement = document.getElementById('filter');
+                if (filterElement) {
+                    let filterValue = filterElement.value;
+                    console.log('查询条件:', filterValue);
+
+                    fetch(`/filter?filter=${encodeURIComponent(filterValue)}`)
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error(`HTTP error! status: ${response.status}`);
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                            console.log('Filtered data:', data);
+                            let tableBody = document.getElementById('table-body');
+                            let rowCountElement = document.getElementById('rowCount');
+                            if (tableBody && rowCountElement) {
+                                tableBody.innerHTML = ''; // 清空之前的结果
+                                data.forEach(card => {
+                                    let row = document.createElement('tr');
+                                    row.innerHTML = `
+                                        <td>${card.id}</td>
+                                        <td>${card.user}</td>
+                                        <td>${card.card_number}</td>
+                                        <td>${card.pin}</td>
+                                        <td>${card.country}</td>
+                                        <td>${card.result}</td>
+                                        <td>${card.balance}</td>
+                                        <td>${card.query_time}</td>
+                                        <td>${card.completion_time}</td>
+                                    `;
+                                    tableBody.appendChild(row);
+                                });
+                                rowCountElement.textContent = data.length; // 更新行数
+                            } else {
+                                console.error('Element with id "table-body" or "rowCount" not found.');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                            let tableBody = document.getElementById('table-body');
+                            let rowCountElement = document.getElementById('rowCount');
+                            if (tableBody && rowCountElement) {
+                                tableBody.innerHTML = `<tr><td colspan="9" style="color: red;">查询失败: ${error.message}</td></tr>`;
+                                rowCountElement.textContent = 0; // 查询失败时将行数设为0
+                            } else {
+                                console.error('Element with id "table-body" or "rowCount" not found.');
+                            }
+                        });
+                } else {
+                    console.error('Element with id "filter" not found.');
+                }
+            };
+
+            window.fetchStats = function() {
+                fetch('/stats')
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(stats => {
+                        document.getElementById('totalBalance').textContent = stats.total_balance.toLocaleString();
+                        document.getElementById('queryProgress').textContent = `${stats.total_cards}/${stats.total_cards}`;
+                        document.getElementById('normalCount').textContent = stats.normal_count;
+                        document.getElementById('redeemedCount').textContent = stats.redeemed_count;
+                        document.getElementById('suspiciousCount').textContent = stats.suspicious_count;
+                        document.getElementById('invalidCount').textContent = stats.invalid_count;
+                    })
+                    .catch(error => {
+                        console.error('Error fetching stats:', error);
+                    });
+            };
+
+        });
+
+        // 给“查询”按钮添加事件监听器，点击时触发 filterTable 和 fetchStats 函数
+        const queryButton = document.getElementById('query-button');
+        if (queryButton) {
+            queryButton.addEventListener('click', function() {
+                fetchAndDisplayData();
+                fetchStats();
+            });
+        } else {
+            console.error('Element with id "query-button" not found.');
+        }
+        // document.addEventListener('DOMContentLoaded', function() {
+        //     refreshPage();
+        // });
+
+
+    </script>
+
+</body>
+</html>

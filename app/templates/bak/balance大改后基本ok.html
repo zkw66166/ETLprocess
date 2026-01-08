@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>我的余额</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .balance {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        .support {
+            background-color: #e9f7ef;
+            padding: 10px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .support i {
+            color: #28a745;
+            margin-right: 10px;
+        }
+        .support span {
+            margin-right: 5px;
+        }
+        .amount-selection {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .amount {
+            flex: 1 1 150px;
+            background-color: #f1f1f1;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .amount.selected {
+            background-color: #d4edda;
+            border: 1px solid #28a745;
+        }
+        .payment-methods {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .payment-methods img {
+            height: 50px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .payment-methods img.selected {
+            transform: scale(1.1);
+            border: 2px solid #007bff;
+            border-radius: 8px;
+        }
+        .instructions {
+            font-size: 14px;
+            color: #6c757d;
+            margin-bottom: 20px;
+        }
+        .recharge-button {
+            display: inline-block;
+            background-color: #007bff;
+            color: #fff;
+            padding: 10px 20px;
+            text-align: center;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        .recharge-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">余额管理 / 充值余额</div>
+        <div class="balance">当前余额：{{ current_user.balance }}</div>
+        <div class="support">
+            <i class="fas fa-info-circle"></i>
+            <span>全部可用于测试礼品卡消费</span>
+            <span style="flex-grow: 1;">有任何问题联系客服</span>
+            <span><i class="fab fa-whatsapp"></i> service_acchart@hotmail.com</span>
+        </div>
+        <div class="amount-selection">
+            <div class="amount" onclick="selectAmount(this, 1000, 10)">1000点数<br>10元</div>
+            <div class="amount" onclick="selectAmount(this, 5000, 50)">5000点数<br>50元</div>
+            <div class="amount selected" onclick="selectAmount(this, 10000, 100)">10000点数<br>100元</div>
+            <div class="amount" onclick="selectAmount(this, 50000, 500)">50000点数<br>500元</div>
+            <div class="amount" onclick="selectAmount(this, 110000, 1000)">110000点数<br>1000元</div>
+            <div class="amount" onclick="selectAmount(this, 230000, 2000)">230000点数<br>2000元</div>
+            <div class="amount" onclick="selectAmount(this, 600000, 5000)">600000点数<br>5000元</div>
+            <div class="amount" onclick="selectAmount(this, 1300000, 10000)">1300000点数<br>10000元</div>
+        </div>
+        <div class="payment-methods">
+            <img src="/static/images/alipay_logo.png" alt="Alipay" onclick="selectPaymentMethod(this, 'Alipay')">
+            <img src="/static/images/binance_logo.png" alt="Binance" onclick="selectPaymentMethod(this, 'Binance')">
+        </div>
+        <div class="instructions">
+            <p>1. 支付宝支付，如果出现无法跳转请切回国内VPN；</p>
+            <p>2. Binance支付时，请使用香港VPN。</p>
+        </div>
+        <a href="#" class="recharge-button">立即充值</a>
+    </div>
+
+    <script>
+        function selectAmount(element, points, price) {
+            // 移除所有选中的样式
+            document.querySelectorAll('.amount').forEach(function(el) {
+                el.classList.remove('selected');
+            });
+            // 添加选中样式
+            element.classList.add('selected');
+            // 显示选定的金额
+            console.log(`选定金额: ${points}点数, ${price}元`);
+        }
+
+        function selectPaymentMethod(element, method) {
+            // 移除所有选中的样式
+            document.querySelectorAll('.payment-methods img').forEach(function(el) {
+                el.classList.remove('selected');
+            });
+            // 添加选中样式
+            element.classList.add('selected');
+            // 显示选定的支付方式
+            console.log(`选定支付方式: ${method}`);
+        }
+    </script>
+</body>
+</html>

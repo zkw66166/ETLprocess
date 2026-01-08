@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ _('用户管理') }}</title>
+    <!-- <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"> -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home_style.css') }}">
+
+    <style>
+        /* 设置表格行的行高和垂直居中 */
+        .table tbody tr {
+            line-height: 1.0;
+        }
+        .table td, .table th {
+            padding: 0.2rem;
+            vertical-align: middle;
+        }
+
+        /* 高亮搜索结果 */
+        .highlight {
+            background-color: #ffff99;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="#">{{ _('管理用户') }}</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="btn btn-warning" href="{{ url_for('routes.logout') }}">{{ _('登出') }}</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="alert alert-dismissible fade show" role="alert">
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+              {% endfor %}
+              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <!-- 添加搜索框 -->
+        <div class="form-group">
+            <label for="searchInput">{{ _('搜索用户名或邮箱地址') }}</label>
+            <input type="text" id="searchInput" class="form-control" placeholder="{{ _('输入用户名或邮箱地址') }}">
+            <button onclick="searchUser()" class="btn btn-secondary mt-2">{{ _('搜索') }}</button>
+        </div>
+
+        <table class="table table-bordered mt-3">
+            <thead class="thead-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>{{ _('用户名') }}</th>
+                    <th>{{ _('邮箱') }}</th>
+                    <th>{{ _('余额') }}</th>
+                    <th>{{ _('状态') }}</th>
+                    <th>{{ _('操作') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr class="user-row" data-username="{{ user.username }}" data-email="{{ user.email }}">
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.balance }}</td>
+                    <td>{{ user.status }}</td>
+                    <td>
+                        <button class="btn btn-primary update-btn" data-id="{{ user.id }}" data-balance="{{ user.balance }}" data-status="{{ user.status }}">{{ _('更新') }}</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 更新模态框 -->
+    <div class="modal fade" id="updateModal" tabindex="-1" role="dialog" aria-labelledby="updateModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="updateModalLabel">{{ _('更新用户') }}</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form id="updateForm" method="post" action="{{ url_for('routes.update_balance') }}">
+                    <div class="modal-body">
+                        <input type="hidden" name="id" id="userId">
+                        <div class="form-group">
+                            <label for="balance">{{ _('余额') }}</label>
+                            <input type="text" class="form-control" id="balance" name="balance">
+                        </div>
+                        <div class="form-group">
+                            <label for="status">{{ _('状态') }}</label>
+                            <select class="form-control" id="status" name="status">
+                                <option value="1">{{ _('有效') }}</option>
+                                <option value="0">{{ _('无效') }}</option>
+                            </select>
+                        </div>
+                        <div class="form-group form-check">
+                            <input type="checkbox" class="form-check-input" id="sendEmail" name="send_email" value="yes">
+                            <label class="form-check-label" for="sendEmail">{{ _('发送邮件') }}</label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ _('关闭') }}</button>
+                        <button type="submit" class="btn btn-primary">{{ _('保存更改') }}</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script> -->
+    <script src="/static/js/balance_jquery.slim.min.js"></script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script> -->
+    <script src="/static/js/balance_popper.min.js"></script>
+    <!-- <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script> -->
+    <script src="/static/js/balance_bootstrap.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('.update-btn').on('click', function() {
+                var userId = $(this).data('id');
+                var userBalance = $(this).data('balance');
+                var userStatus = $(this).data('status');
+
+                $('#userId').val(userId);
+                $('#balance').val(userBalance);
+                $('#status').val(userStatus);
+
+                $('#updateModal').modal('show');
+            });
+        });
+
+        function searchUser() {
+            var input = document.getElementById('searchInput').value.toLowerCase();
+            var rows = document.querySelectorAll('.user-row');
+            rows.forEach(function(row) {
+                var username = row.getAttribute('data-username').toLowerCase();
+                var email = row.getAttribute('data-email').toLowerCase();
+                if (username.includes(input) || email.includes(input)) {
+                    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    row.classList.add('highlight'); // 高亮显示
+                } else {
+                    row.classList.remove('highlight'); // 移除高亮
+                }
+            });
+        }
+    </script>
+</body>
+</html>

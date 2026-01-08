@@ -1,0 +1,67 @@
+<!doctype html>
+{% extends "base_crawler.html" %}
+
+{% block content %}
+<!-- <head> -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home_one.css') }}">
+
+<!-- </head> -->
+<!-- <body> -->
+    <div class="header">
+        <div>Enter the gift card code</div>
+        <form>
+            <input type="text" placeholder="Enter the gift card code">
+            <input type="submit" value="Search">
+        </form>
+    </div>
+    <div class="product-container">
+        <div class="product-title">产品介绍</div>
+        <div class="product-grid">
+            <div class="product-card">
+                <h3>Homedepot测卡</h3>
+                <a href="#">查看详情</a>
+            </div>
+            <div class="product-card">
+                <h3>Walmart测卡</h3>
+                <a href="#">查看详情</a>
+            </div>
+            <div class="product-card">
+                <h3>LuluLemon测卡</h3>
+                <a href="#">查看详情</a>
+            </div>
+            <div class="product-card">
+                <h3>Bestbuy测卡</h3>
+                <a href="#">查看详情</a>
+            </div>
+            <div class="product-card">
+                <h3>Sephora测卡</h3>
+                <a href="#">查看详情</a>
+            </div>
+            <div class="product-card">
+                <h3>amazon余额查询</h3>
+                <a href="#">查看详情</a>
+            </div>
+            <div class="product-card">
+                <h3>macy's余额查询</h3>
+                <a href="#">查看详情</a>
+            </div>
+            <div class="product-card">
+                <h3>Google余额查询</h3>
+                <a href="#">查看详情</a>
+            </div>
+            <div class="product-card">
+                <h3>Xbox测卡</h3>
+                <a href="#">查看详情</a>
+            </div>
+            <div class="product-card">
+                <h3> + </h3>
+                <a href="#">查看详情</a>
+            </div>
+        </div>
+    </div>
+<!-- </body>
+</html> -->
+{% endblock %}

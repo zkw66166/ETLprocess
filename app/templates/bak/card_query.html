@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>卡号查询</title>
+    <script>
+        // Function to simulate the query and display the result
+        function queryCard() {
+            const cardNumber = document.getElementById('cardNumber').value;
+            const pin = document.getElementById('pin').value;
+
+            if (!cardNumber || !pin) {
+                alert('请输入卡号和PIN码');
+                return;
+            }
+
+            // Simulate query result
+            const results = ["无效", "已兑换", "未知"];
+            const randomResult = results[Math.floor(Math.random() * results.length)];
+            const balance = (Math.random() * 1000).toFixed(2);
+            const currency = Math.random() > 0.5 ? 'USD' : 'CND';
+            const resultText = randomResult === "无效" || randomResult === "已兑换" || randomResult === "未知"
+                ? randomResult
+                : `${currency} ${balance}`;
+
+            // Display the result
+            const resultLabel = document.getElementById('resultLabel');
+            resultLabel.textContent = `查询结果: ${resultText}`;
+
+            // Save to database using AJAX
+            saveResultToDatabase(cardNumber, pin, resultText);
+        }
+
+        // Function to save the result to the database
+        function saveResultToDatabase(cardNumber, pin, result) {
+            fetch('/save_query_result', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({cardNumber, pin, result})
+            }).then(response => {
+                if (response.ok) {
+                    console.log('Result saved successfully');
+                } else {
+                    console.error('Failed to save result');
+                }
+            });
+        }
+    </script>
+</head>
+<body>
+    <h1>卡号查询</h1>
+    <label for="cardNumber">卡号:</label>
+    <input type="text" id="cardNumber" name="cardNumber"><br>
+    <label for="pin">PIN码:</label>
+    <input type="text" id="pin" name="pin"><br>
+    <button onclick="queryCard()">查询</button>
+    <p id="resultLabel"></p>
+
+</body>
+</html>

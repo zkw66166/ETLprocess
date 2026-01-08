@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <style>
+        .center-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 50vh;  /* 使内容在垂直方向上居中 */
+        }
+    </style>
+
+    <div class="center-content">
+        <h2>{{ current_user.username }}</h2>
+        <p>余额: {{ current_user.balance }}</p>
+        <p>状态:
+            {% if current_user.status == 1 %}
+                正常用户
+            {% else %}
+                非正常用户
+            {% endif %}
+        </p>
+    </div>
+{% endblock %}

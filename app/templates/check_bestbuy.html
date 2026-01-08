@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bestbuy测卡</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/check_cards.css') }}">
+    <style>
+    </style>
+</head>
+<body>
+      <div class="container">
+        <div class="header">
+            <div class="breadcrumbs">测卡 / Bestbuy测卡</div>
+            <div class="contact">
+                {% if current_user.is_authenticated %}
+                    <!-- 配合css里面的hidden隐藏显示下面的button。因导出xls时需要从里面取username所以不能删除和注释只能隐藏： -->
+                    <button id="username" class="hidden">{{ current_user.username }}</button>
+
+                {% endif %}
+                <span>service_acchart@hotmail.com</span>
+            </div>
+        </div>
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab(0)">Bestbuy测卡</div>
+            <div class="tab" onclick="switchTab(1)">Homedepot测卡</div>
+            <div class="tab" onclick="switchTab(2)">沃尔玛测卡</div>
+            <div class="tab" onclick="addTab()">+</div>
+        </div>
+
+        <!-- 统计标签 -->
+        <!-- <button onclick="fetchStats()">显示统计信息</button> -->
+
+        <div class="stats">
+            <div class="stat">
+                总金额<br>
+                <span id="totalBalance" style="color: #4caf50;">0</span><br>
+                <!-- <a href="#" style="text-decoration: none; color: #2196f3;">充值</a> -->
+            </div>
+            <div class="stat">
+                查询进度<br>
+                <span id="queryProgress">0/0</span>
+            </div>
+            <div class="stat">
+                正常数量<br>
+                <span id="normalCount" style="color: #4caf50;">0</span>
+            </div>
+            <div class="stat">
+                已被兑换数量<br>
+                <span id="redeemedCount" style="color: #f44336;">0</span>
+            </div>
+            <div class="stat">
+                未知数量<br>
+                <span id="suspiciousCount" style="color: #ff9800;">0</span>
+            </div>
+            <div class="stat">
+                无效数量<br>
+                <span id="invalidCount">0</span>
+            </div>
+        </div>
+        <div class="buttons">
+            <button class="add" onclick="openModal()">添加</button>
+            <button class="export" onclick="exportItems()">导出</button>
+            <button class="clear" onclick="clearItems()">清空</button>
+            <div class="right-buttons" style="margin-left: auto;">
+                <button class="button" id="query-button">刷新</button>
+                <select id="filter">
+                    <option value="all">全部</option>
+                    <option value="查询中">查询中</option>
+                    <option value="正常">正常</option>
+                    <option value="无效">无效</option>
+                    <option value="已被兑换">已被兑换</option>
+                    <option value="未知">未知</option>
+                </select>
+                <button class="button" onclick="filterTable()">查询</button>
+            </div>
+        </div>
+        <div class="table-container">
+            <table id="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>用户</th>
+                        <th>卡号</th>
+                        <th>Pin</th>
+                        <th>国家</th>
+                        <th>结果</th>
+                        <th>余额</th>
+                        <th>查询时间</th>
+                        <th>完成时间</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <!-- 数据行将被插入到这里 -->
+                </tbody>
+            </table>
+        </div>
+        <div class="footer">
+
+            <div>共 <span id="rowCount">0</span> 条 | 本页 <span id="currentPageRowCount">0</span>条 </div>
+            <div>
+                <button onclick="prevPage()">前一页</button>
+                <span id="currentPage">1</span>/<span id="totalPages">1</span>页
+                <button onclick="nextPage()">下一页</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 弹窗 -->
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>添加卡号信息</h2>
+            <textarea id="cardInput" placeholder="每行一个卡号和一个pin，卡号和pin之间用空格隔开，不能有空行。"></textarea>
+            <button onclick="submitCards()">提交</button>
+            <div id="message"></div>
+        </div>
+    </div>
+
+    <!-- 引入 SheetJS 库 -->
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script> -->
+      <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
+    <script src="{{ url_for('static', filename='js/check_cards_xls.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/check_jquery.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/check_cards.js') }}"></script>
+
+
+</body>
+</html>

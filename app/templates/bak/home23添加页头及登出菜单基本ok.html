@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: grid;
+            grid-template-rows: 50px 1fr;
+            grid-template-columns: 250px 1fr;
+            transition: grid-template-columns 0.3s ease;
+        }
+        .header {
+            grid-column: 1 / -1;
+            background: #333;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .username-menu {
+            position: relative;
+            display: inline-block;
+        }
+        .username {
+            cursor: pointer;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+        .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+        .username-menu:hover .dropdown-content {
+            display: block;
+        }
+        .toggle-btn {
+            background: #333;
+            color: #fff;
+            padding: 10px;
+            cursor: pointer;
+            position: fixed;
+            top: 50px;
+            left: 0;
+            z-index: 1000;
+        }
+        .sidebar {
+            background: #333;
+            color: #fff;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 50px);
+        }
+        .sidebar.hidden {
+            transform: translateX(-250px);
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex: 1;
+            overflow-y: auto;
+        }
+        .sidebar ul li {
+            padding: 6px 8px; /* 调整了 padding 以减少间距 */
+            cursor: pointer;
+        }
+        .sidebar ul li:hover {
+            background: #444;
+        }
+        .sidebar ul li a {
+            color: #fff;
+            text-decoration: none;
+        }
+        .content {
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .external-content {
+            width: 100%;
+        }
+        #reset-password-link {
+            color: #fff; /* 白色字体 */
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>Acchart</div>
+        <div class="username-menu">
+            <span class="username" id="username-display">用户名</span>
+            <div class="dropdown-content">
+                <a href="#" id="user-balance-link">我的余额</a>
+                <a href="#" id="logout-link">登出</a>
+            </div>
+        </div>
+    </div>
+    <div class="toggle-btn">☰ Menu</div>
+    <div class="sidebar">
+        <ul>
+            <!-- <li style="height: 0;"></li> <!-- Empty list item with height zero --> -->
+            <li id=""><br> </li>
+            <li id="home-link">我的首页</li>
+            <li class="nav-link">Homedepot测卡</li>
+            <li class="nav-link">Walmart测卡</li>
+            <li class="nav-link">Lulu Lemon测卡</li>
+            <li class="nav-link">亚马逊测卡</li>
+            <li class="nav-link">Ebay测卡</li>
+            <li class="nav-link">Sephora测卡</li>
+            <li class="nav-link">Macys测卡</li>
+            <li class="nav-link">Nike测卡</li>
+            <li class="nav-link">Razer测卡</li>
+            <li class="nav-link">Google测卡</li>
+            <li class="nav-link">Xbox测卡</li>
+            <li>
+                <a>余额管理</a>
+                <ul>
+                    <li id="my-balance-link">My Balance</li>
+                    <li class="nav-link">充值记录</li>
+                    <li class="nav-link">支付明细</li>
+                </ul>
+            </li>
+            <li>
+                <a>会员中心</a>
+                <ul>
+                    <li><a href="reset_password" id="reset-password-link">Reset Password</a></li>
+                    <li class="nav-link">IP管理</li>
+                    <li class="nav-link">登录日志</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+    <div class="content" id="main-content">
+        <div id="home-page-content">
+            <h1>Welcome to Acchart</h1>
+            <p>Sorry, The bonus points provided upon registration are insufficient to visit this page, please contact the administrator at: <a href="mailto:service_acchart@hotmail.com?subject=Balance%20Inquiry">service_acchart@hotmail.com</a></p>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 假设从服务器端获取的当前用户名
+            const currentUsername = "abcd"; // 从服务器端传递实际的用户名
+            document.getElementById('username-display').textContent = currentUsername;
+
+            const toggleBtn = document.querySelector('.toggle-btn');
+            const sidebar = document.querySelector('.sidebar');
+            const body = document.body;
+            const mainContent = document.getElementById('main-content');
+            const homePageContent = document.getElementById('home-page-content').outerHTML;
+
+            toggleBtn.addEventListener('click', function() {
+                sidebar.classList.toggle('hidden');
+                if (sidebar.classList.contains('hidden')) {
+                    body.style.gridTemplateColumns = '0 1fr';
+                } else {
+                    body.style.gridTemplateColumns = '250px 1fr';
+                }
+            });
+
+            document.getElementById('home-link').addEventListener('click', function() {
+                fetch('home_one')
+                    .then(response => response.text())
+                    .then(data => {
+                        mainContent.innerHTML = `<div class="external-content">${data}</div>`;
+                        executeScripts(mainContent);
+                    })
+                    .catch(error => console.error('Error loading home_one:', error));
+            });
+
+            document.getElementById('my-balance-link').addEventListener('click', function() {
+                fetch('/balance')
+                    .then(response => response.text())
+                    .then(data => {
+                        mainContent.innerHTML = `<div class="external-content">${data}</div>`;
+                        executeScripts(mainContent);
+                    })
+                    .catch(error => console.error('Error loading balance:', error));
+            });
+
+            document.getElementById('user-balance-link').addEventListener('click', function() {
+                fetch('/balance')
+                    .then(response => response.text())
+                    .then(data => {
+                        mainContent.innerHTML = `<div class="external-content">${data}</div>`;
+                        executeScripts(mainContent);
+                    })
+                    .catch(error => console.error('Error loading balance:', error));
+            });
+
+            document.getElementById('logout-link').addEventListener('click', function() {
+                window.location.href = 'login';
+            });
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mainContent.innerHTML = homePageContent;
+                });
+            });
+
+            function executeScripts(container) {
+                const scripts = container.querySelectorAll('script');
+                scripts.forEach(script => {
+                    const newScript = document.createElement('script');
+                    if (script.src) {
+                        newScript.src = script.src;
+                        newScript.onload = () => {
+                            if (script.dataset.onload) {
+                                eval(script.dataset.onload);
+                            }
+                        };
+                    } else {
+                        newScript.textContent = script.textContent;
+                    }
+                    document.head.appendChild(newScript).parentNode.removeChild(newScript);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

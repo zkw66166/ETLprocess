@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="{{ g.language }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}认证系统{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header>
+        <!-- 添加自定义Logo -->
+        <div class="logo-container">
+            <span class="silver">Ac</span><span class="orange">cha</span><span class="silver">rt</span>
+        </div>
+
+        <div class="language-container">
+            <div class="language-switch">
+                <button onclick="changeLanguage('en')">中文</button>
+                <button onclick="changeLanguage('zh')">English</button>
+            </div>
+        </div>
+        {% if current_user.is_authenticated %}
+            <div class="user-menu">
+                <button>{{ current_user.username }}</button>
+                <div class="user-menu-content">
+                    <a href="{{ url_for('routes.logout') }}">{% trans %}登出{% endtrans %}</a>
+                </div>
+            </div>
+        {% endif %}
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2023 认证系统</p>
+    </footer>
+
+    <!-- <script src="{{ url_for('static', filename='js/login.js') }}"></script> -->
+    {% block extra_js %}{% endblock %}
+    <!-- <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const userMenuButton = document.querySelector('.user-menu button');
+            const userMenuContent = document.querySelector('.user-menu-content');
+
+            if (userMenuButton) {
+                userMenuButton.addEventListener('click', () => {
+                    userMenuContent.classList.toggle('show');
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!userMenuButton.contains(e.target) && !userMenuContent.contains(e.target)) {
+                        userMenuContent.classList.remove('show');
+                    }
+                });
+            }
+        });
+    </script> -->
+</body>
+</html>

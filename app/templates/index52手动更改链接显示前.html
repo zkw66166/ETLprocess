@@ -1,0 +1,93 @@
+<!doctype html>
+{% extends "base_crawler.html" %}
+
+{% block content %}
+
+    <!-- <title>Card Balance Checker</title> -->
+    <title></title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+<div class="container">
+    <h1>Card Balance Checker</h1>
+
+    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#cardInputModal">
+        查卡
+    </button>
+
+    <a href="{{ url_for('routes.list_user_tables') }}" class="btn btn-success">历史查询记录</a>
+
+    <form method="POST" action="/index" id="cardForm" style="display: none;">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.cards.label(class="form-control-label") }}
+            {{ form.cards(class="form-control") }}
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+
+    {% if progress %}
+        <div id="progress-container">
+            Progress: <span id="progress">{{ progress }}</span>
+        </div>
+    {% endif %}
+
+
+
+</div>
+
+<!-- 模态窗体 -->
+<div class="modal fade" id="cardInputModal" tabindex="-1" aria-labelledby="cardInputModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="cardInputModalLabel">录入卡信息</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <textarea id="cardInput" class="form-control" rows="10" placeholder="一行一卡，卡号与pin之间用一个或多个空格间隔"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-primary" id="submitCardInfo">提交</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script>
+    $(document).ready(function() {
+        $('#submitCardInfo').click(function() {
+            var cardInfo = $('#cardInput').val();
+            $('textarea[name="cards"]').val(cardInfo);
+            $('#cardForm').submit();
+            alert("提交成功");
+            $('#cardInputModal').modal('hide');
+        });
+    });
+
+    $(document).ready(function() {
+        function fetchProgress() {
+            $.ajax({
+                url: '/progress',
+                method: 'GET',
+                success: function(data) {
+                    $('#progress').text(data.progress);
+                },
+                error: function() {
+                    console.error('Failed to fetch progress');
+                }
+            });
+        }
+
+        // 每2秒获取一次进度信息
+        setInterval(fetchProgress, 2000);
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acchart</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: grid;
+            grid-template-rows: 50px 1fr;
+            grid-template-columns: 180px 1fr;
+            transition: grid-template-columns 0.3s ease;
+        }
+        .header {
+            grid-column: 1 / -1;
+            background: #0056b3;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .username-menu {
+            position: relative;
+            display: inline-block;
+        }
+        .user-menu img {
+            width: 20px;
+            height: 20px;
+            vertical-align: middle;
+            margin-right: 5px;
+        }
+        .user-menu button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font: inherit;
+        }
+        .user-menu-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+        .user-menu-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+        .user-menu-content a:hover {
+            background-color: #f1f1f1;
+        }
+        .user-menu:hover .user-menu-content {
+            display: block;
+        }
+        .toggle-btn {
+            background: #fff;
+            color: #0056b3;
+            padding: 10px;
+            cursor: pointer;
+            position: fixed;
+            top: 50px;
+            left: 0;
+            z-index: 1000;
+            border: none;
+            font-size: 16px;
+            transition: opacity 0.3s ease;
+        }
+        .sidebar {
+            background: #fff;
+            color: #000;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 50px);
+            width: 180px;
+        }
+        .sidebar.hidden {
+            transform: translateX(-180px);
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex: 1;
+            overflow-y: auto;
+        }
+        .sidebar ul li {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+        .sidebar ul li:hover {
+            background: #f1f1f1;
+        }
+        .sidebar ul li a {
+            color: #000;
+            text-decoration: none;
+        }
+        .sidebar ul li.selected {
+            background: #0056b3;
+            color: white;
+        }
+        .sidebar ul li.selected a {
+            color: white;
+        }
+        .content {
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .external-content {
+            width: 100%;
+        }
+        #reset-password-link {
+            color: #000;
+        }
+        .clickable-area {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 50px; /* 扩大可点击区域的宽度 */
+            height: 100%;
+            z-index: 999; /* 保证在其他元素之上 */
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0); /* 透明背景 */
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>Acchart</div>
+        {% if current_user.is_authenticated %}
+        <div class="user-menu">
+            <img src="{{ url_for('static', filename='images/user_icon.png') }}" alt="User Icon">
+            <button>{{ current_user.username }}</button>
+            <div class="user-menu-content">
+                <a href="{{ url_for('routes.balance') }}">{{ _('我的余额') }}</a>
+                <a href="{{ url_for('routes.logout') }}">{{ _('登出') }}</a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    <button class="toggle-btn">☰ Menu</button>
+    <div class="sidebar">
+        <ul>
+            <li id=""><br></li>
+            <li id="home-link" class="nav-link">我的首页</li>
+            <li id="homedepot-link" class="nav-link">Homedepot测卡</li>
+            <li id="walmart-link" class="nav-link">Walmart测卡</li>
+            <li id="lululemon-link" class="nav-link">Lulu Lemon测卡</li>
+            <li id="bestbuy-link" class="nav-link">Bestbuy测卡</li>
+            <li id="amazon-link" class="nav-link">Amazon测卡</li>
+            <li class="nav-link">Sephora测卡</li>
+            <li class="nav-link">Macys测卡</li>
+            <li class="nav-link">Nike测卡</li>
+            <li class="nav-link">Razer测卡</li>
+            <li class="nav-link">Google测卡</li>
+            <li class="nav-link">Xbox测卡</li>
+            <li>
+                <a>余额管理</a>
+                <ul>
+                    <li id="my-balance-link" class="nav-link">My Balance</li>
+                    <li class="nav-link">充值记录</li>
+                    <li class="nav-link">支付明细</li>
+                </ul>
+            </li>
+            <li>
+                <a>会员中心</a>
+                <ul>
+                    <li><a href="reset_password" id="reset-password-link" class="nav-link">Reset Password</a></li>
+                    <li class="nav-link">IP管理</li>
+                    <li class="nav-link">登录日志</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+    <div class="content" id="main-content">
+        <div id="home-page-content"></div>
+    </div>
+    <div class="clickable-area"></div> <!-- 扩大的可点击区域 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleBtn = document.querySelector('.toggle-btn');
+            const sidebar = document.querySelector('.sidebar');
+            const clickableArea = document.querySelector('.clickable-area');
+            const body = document.body;
+            const mainContent = document.getElementById('main-content');
+            const homePageContent = `
+                <h1>Welcome to Acchart</h1>
+                <p>Sorry, The bonus points provided upon registration are insufficient to visit this page, please contact the administrator at: <a href="mailto:service_acchart@hotmail.com?subject=Balance%20Inquiry">service_acchart@hotmail.com</a></p>
+            `;
+
+            let sidebarHidden = false;
+
+            toggleBtn.addEventListener('click', function() {
+                sidebar.classList.toggle('hidden');
+                sidebarHidden = !sidebarHidden;
+                body.style.gridTemplateColumns = sidebarHidden ? '0 1fr' : '180px 1fr';
+
+                if (sidebarHidden) {
+                    toggleBtn.style.opacity = '0';
+                } else {
+                    toggleBtn.style.opacity = '1';
+                }
+            });
+
+            // 监听点击扩大的透明区域事件
+            clickableArea.addEventListener('click', function() {
+                if (sidebarHidden) {
+                    sidebar.classList.remove('hidden');
+                    sidebarHidden = false;
+                    body.style.gridTemplateColumns = '180px 1fr';
+                    toggleBtn.style.opacity = '1';
+                }
+            });
+
+            document.body.addEventListener('mousemove', function(event) {
+                if (sidebarHidden && event.clientX < 50) {
+                    toggleBtn.style.opacity = '1';
+                } else if (sidebarHidden) {
+                    toggleBtn.style.opacity = '0';
+                }
+            });
+
+            document.getElementById('home-link').addEventListener('click', function() {
+                fetch('home_one')
+                    .then(response => response.text())
+                    .then(data => {
+                        mainContent.innerHTML = `<div class="external-content">${data}</div>`;
+                        executeScripts(mainContent);
+                        setSelected(this);
+                    })
+                    .catch(error => console.error('Error loading home_one:', error));
+            });
+
+            document.getElementById('my-balance-link').addEventListener('click', function() {
+                fetch('/balance')
+                    .then(response => response.text())
+                    .then(data => {
+                        mainContent.innerHTML = `<div class="external-content">${data}</div>`;
+                        executeScripts(mainContent);
+                        setSelected(this);
+                    })
+                    .catch(error => console.error('Error loading balance:', error));
+            });
+
+            document.getElementById('homedepot-link').addEventListener('click', function() {
+                fetch('check_homedepot')
+                    .then(response => response.text())
+                    .then(data => {
+                        mainContent.innerHTML = `<div class="external-content">${data}</div>`;
+                        executeScripts(mainContent);
+                        setSelected(this);
+                    })
+                    .catch(error => console.error('Error loading check_homedepot:', error));
+            });
+
+            document.getElementById('walmart-link').addEventListener('click', function() {
+                fetch('check_walmart')
+                    .then(response => response.text())
+                    .then(data => {
+                        mainContent.innerHTML = `<div class="external-content">${data}</div>`;
+                        executeScripts(mainContent);
+                        setSelected(this);
+                    })
+                    .catch(error => console.error('Error loading check_walmart:', error));
+            });
+
+            document.getElementById('bestbuy-link').addEventListener('click', function() {
+                fetch('check_bestbuy')
+                    .then(response => response.text())
+                    .then(data => {
+                        mainContent.innerHTML = `<div class="external-content">${data}</div>`;
+                        executeScripts(mainContent);
+                        setSelected(this);
+                    })
+                    .catch(error => console.error('Error loading check_bestbuy:', error));
+            });
+
+            document.getElementById('lululemon-link').addEventListener('click', function() {
+                fetch('check_lululemon')
+                    .then(response => response.text())
+                    .then(data => {
+                        mainContent.innerHTML = `<div class="external-content">${data}</div>`;
+                        executeScripts(mainContent);
+                        setSelected(this);
+                    })
+                    .catch(error => console.error('Error loading check_lululemon:', error));
+            });
+
+            document.getElementById('amazon-link').addEventListener('click', function() {
+                fetch('check_amazon')
+                    .then(response => response.text())
+                    .then(data => {
+                        mainContent.innerHTML = `<div class="external-content">${data}</div>`;
+                        executeScripts(mainContent);
+                        setSelected(this);
+                    })
+                    .catch(error => console.error('Error loading check_amazon:', error));
+            });
+
+            const logoutLink = document.getElementById('logout-link');
+            if (logoutLink) {
+                logoutLink.addEventListener('click', function() {
+                    window.location.href = 'login';
+                });
+            }
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mainContent.innerHTML = homePageContent;
+                    setSelected(this);
+                });
+            });
+
+            function setSelected(element) {
+                navLinks.forEach(link => link.classList.remove('selected'));
+                element.classList.add('selected');
+            }
+
+            function executeScripts(container) {
+                const scripts = container.querySelectorAll('script');
+                scripts.forEach(script => {
+                    const newScript = document.createElement('script');
+                    if (script.src) {
+                        newScript.src = script.src;
+                        newScript.onload = () => {
+                            if (script.dataset.onload) {
+                                eval(script.dataset.onload);
+                            }
+                        };
+                    } else {
+                        newScript.textContent = script.textContent;
+                    }
+                    document.head.appendChild(newScript).parentNode.removeChild(newScript);
+                });
+            }
+
+            // 默认加载 home_one 页面
+            fetch('home_one')
+                .then(response => response.text())
+                .then(data => {
+                    mainContent.innerHTML = `<div class="external-content">${data}</div>`;
+                    executeScripts(mainContent);
+                })
+                .catch(error => console.error('Error loading home_one:', error));
+        });
+    </script>
+</body>
+</html>

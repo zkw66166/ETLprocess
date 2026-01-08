@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Website{% endblock %}</title>
+    <!-- <link rel="stylesheet" href="{{ url_for('static', filename='css/home_style.css') }}"> -->
+
+    <style>
+
+    </style>
+</head>
+<body>
+  <header>
+    <div class="left-section">
+        <div class="menu-icon" onclick="toggleSidebar()">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <div class="logo-container">
+            <span class="silver">Ac</span><span class="orange">cha</span><span class="silver">rt</span>
+        </div>
+    </div>
+
+    {% if current_user.is_authenticated %}
+    <div class="user-menu">
+          <img src="{{ url_for('static', filename='images/user_icon.png') }}" alt="User Icon">
+          <button>{{ current_user.username }}</button>
+          <div class="user-menu-content">
+              <a href="{{ url_for('routes.logout') }}">{{ _('登出') }}</a>
+          </div>
+    </div>
+    {% endif %}
+  </header>
+
+    <div class="main-container">
+        <nav id="sidebar">
+            <ul>
+                <!-- <li id="home"><a href="{{ url_for('routes.index') }}">我的首页</a></li> -->
+                <li id="main"><a href="{{ url_for('routes.index') }}">主页</a></li>
+                <li id="history"><a href="{{ url_for('routes.list_user_tables') }}">历史查询记录</a></li>
+                <li id="homedepot"><a href="{{ url_for('routes.index') }}">Homedepot测卡</a></li>
+                <li id="walmart"><a href="{{ url_for('routes.index') }}">Walmart测卡</a></li>
+                <li id="lululemon"><a href="{{ url_for('routes.index') }}">Lulu Lemon测卡</a></li>
+                <li id="bestbuy"><a href="{{ url_for('routes.index') }}">Bestbuy测卡</a></li>
+                <li id="sephora"><a href="{{ url_for('routes.index') }}">Sephora测卡</a></li>
+                <li id="amazon"><a href="{{ url_for('routes.index') }}">Amazon测卡</a></li>
+                <li id="macys"><a href="{{ url_for('routes.index') }}">Macys测卡</a></li>
+                <li id="nike"><a href="{{ url_for('routes.index') }}">Nike测卡</a></li>
+                <li id="razer"><a href="{{ url_for('routes.index') }}">Razer测卡</a></li>
+                <li id="google"><a href="{{ url_for('routes.index') }}">Google测卡</a></li>
+                <li id="xbox"><a href="{{ url_for('routes.index') }}">Xbox测卡</a></li>
+                <li id="balance"><a href="{{ url_for('routes.index') }}">余额管理</a></li>
+                <li id="my-balance"><a href="{{ url_for('routes.index') }}">我的余额</a></li>
+                <li id="recharge"><a href="{{ url_for('routes.index') }}">充值记录</a></li>
+                <li id="payment"><a href="{{ url_for('routes.index') }}">支付明细</a></li>
+            </ul>
+            <div class="sidebar-right-edge" onclick="toggleSidebar()"></div>
+        </nav>
+        <div class="content">
+            <!-- <h2>Welcome to Acchart</h2>
+            <p>Sorry, you are not authorized to access this page, please contact the administrator at: <a href="mailto:service_acchart@hotmail.com">service_acchart@hotmail.com</a></p> -->
+            {% block content %}
+
+            {% endblock %}
+        </div>
+    </div>
+    <div class="left-edge" onclick="toggleSidebar()"></div>
+    <div class="right-edge" onclick="toggleSidebar()"></div>
+    <script>
+        function toggleSidebar() {
+            var sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('collapsed');
+            if (window.innerWidth <= 768) {
+                sidebar.classList.toggle('show');
+            }
+        }
+
+        // Function to set the selected menu item
+        function setSelectedMenuItem() {
+            var currentPath = window.location.pathname;
+            document.querySelectorAll('nav ul li').forEach(function(item) {
+                item.classList.remove('selected');
+            });
+            if (currentPath.includes('index')) {
+                document.getElementById('home').classList.add('selected');
+            } else if (currentPath.includes('list_user_tables')) {
+                var menuItem = document.querySelector('nav ul li a[href="' + currentPath + '"]').parentElement;
+                if (menuItem) {
+                    menuItem.classList.add('selected');
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            setSelectedMenuItem();
+        });
+
+        document.querySelectorAll('nav ul li').forEach(function(item) {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('nav ul li').forEach(function(li) {
+                    li.classList.remove('selected');
+                });
+                this.classList.add('selected');
+            });
+        });
+
+    </script>
+</body>
+</html>

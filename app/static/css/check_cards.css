@@ -1,0 +1,227 @@
+body {
+    font-family: "Microsoft YaHei", Arial, sans-serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 0;
+}
+.container {
+    width: 95%;
+    margin: 20px auto;
+    background-color: #ffffff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    padding: 20px;
+}
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 10px;
+    border-radius: 8px;
+}
+.header .breadcrumbs {
+    font-size: 16px;
+    color: #fff;
+}
+.header .contact {
+    font-size: 16px;
+    color: #fff;
+}
+.tabs {
+    display: flex;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 20px;
+}
+.tab {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-bottom: none;
+    cursor: pointer;
+    background-color: #f9f9f9;
+    font-size: 14px;
+}
+.tab.active {
+    background-color: #4caf50;
+    color: #fff;
+}
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+.stat {
+    flex: 1 1 calc(16.66% - 10px); /* 默认每行显示6个卡 */
+    text-align: center;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin: 5px;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+.stat span {
+    font-size: 18px;
+}
+/* .buttons {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 20px;
+}
+.buttons button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 10px;
+    font-size: 14px;
+}
+.buttons .add { background-color: #4caf50; color: #fff; }
+.buttons .export { background-color: #2196f3; color: #fff; }
+.buttons .clear { background-color: #f44336; color: #fff; }
+.table-container {
+    overflow-x: auto;
+} */
+.buttons {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 20px;
+}
+
+.buttons button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 10px;
+    font-size: 14px;
+}
+
+.buttons .add { background-color: #4caf50; color: #fff; }
+.buttons .export { background-color: #2196f3; color: #fff; }
+.buttons .clear { background-color: #f44336; color: #fff; }
+
+.right-buttons {
+    display: flex;
+    align-items: center;
+}
+
+.right-buttons button, .right-buttons select {
+    margin-right: 10px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+table, th, td {
+    border: 1px solid #ccc;
+}
+th, td {
+    padding: 8px;
+    text-align: center;
+}
+.footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+@media (max-width: 1024px) {
+    .stat {
+        flex: 1 1 calc(16.66% - 10px); /* 每行显示6个卡 */
+    }
+}
+
+@media (max-width: 768px) {
+    .stat {
+        flex: 1 1 calc(25% - 10px); /* 每行显示4个卡 */
+    }
+}
+
+@media (max-width: 480px) {
+    .stat {
+        flex: 1 1 calc(33.33% - 10px); /* 每行显示3个卡 */
+    }
+
+    .tab:nth-child(2),
+    .tab:nth-child(3),
+    .tab:nth-child(4),
+    .tab:nth-child(5) {
+        display: none;
+    }
+}
+select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0,0,0);
+    background-color: rgba(0,0,0,0.4);
+    padding-top: 60px;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 600px;
+    box-sizing: border-box; /* 确保内边距和边框包含在宽度和高度内 */
+}
+
+.modal-content textarea {
+    width: 100%; /* 使输入框宽度适应父容器 */
+    box-sizing: border-box; /* 包含内边距和边框 */
+    margin-top: 10px; /* 增加输入框与提示文字间的间距 */
+}
+
+.modal-content button {
+    margin-top: 10px; /* 增加按钮与输入框间的间距 */
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+textarea {
+    width: 100%;
+    height: 200px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    resize: vertical;
+    font-size: 14px;
+}
+
+.hidden {
+    visibility: hidden;  /* 或者使用 opacity: 0; */
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            transition: grid-template-columns 0.3s ease;
+        }
+        .toggle-btn {
+            background: #333;
+            color: #fff;
+            padding: 10px;
+            cursor: pointer;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        .sidebar {
+            background: #333;
+            color: #fff;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        .sidebar.hidden {
+            transform: translateX(-250px);
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex: 1;
+            overflow-y: auto;
+        }
+        .sidebar ul li {
+            padding: 15px;
+            cursor: pointer;
+        }
+        .sidebar ul li:hover {
+            background: #444;
+        }
+        .content {
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .external-content {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="toggle-btn">☰ Menu</div>
+    <div class="sidebar">
+        <ul>
+            <li>我的首页</li>
+            <li>亚马逊测试卡</li>
+            <li>Ebay测试卡</li>
+            <li>Sephora测试卡</li>
+            <li>Macys测试卡</li>
+            <li>Nike测试卡</li>
+            <li>Razer测试卡</li>
+            <li>Google测试卡</li>
+            <li>Xbox测试卡</li>
+            <li>Homedepot测试卡</li>
+            <li>Footlocker测试卡</li>
+            <li>Psn测试卡</li>
+            <li>第五大道测试卡</li>
+            <li>Adidas测试卡</li>
+            <li id="home-link">Home</li>
+            <li id="my-balance-link">My Balance</li>
+            <li id="reset-password-link">Reset Password</li>
+        </ul>
+    </div>
+    <div class="content" id="main-content">
+        <div id="home-page-content">
+            <h1>Welcome to Home Page</h1>
+            <p>This is the home page content.</p>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleBtn = document.querySelector('.toggle-btn');
+            const sidebar = document.querySelector('.sidebar');
+            const body = document.body;
+            const mainContent = document.getElementById('main-content');
+
+            toggleBtn.addEventListener('click', function() {
+                sidebar.classList.toggle('hidden');
+                if (sidebar.classList.contains('hidden')) {
+                    body.style.gridTemplateColumns = '0 1fr';
+                } else {
+                    body.style.gridTemplateColumns = '250px 1fr';
+                }
+            });
+
+            document.getElementById('home-link').addEventListener('click', function() {
+                fetch('home_one.html')
+                    .then(response => response.text())
+                    .then(data => {
+                        mainContent.innerHTML = data;
+                        executeScripts(mainContent);
+                    })
+                    .catch(error => console.error('Error loading home page:', error));
+            });
+
+            document.getElementById('my-balance-link').addEventListener('click', function() {
+                fetch('/balance')
+                    .then(response => response.text())
+                    .then(data => {
+                        mainContent.innerHTML = `<div class="external-content">${data}</div>`;
+                        executeScripts(mainContent);
+                    })
+                    .catch(error => console.error('Error loading balance:', error));
+            });
+
+            document.getElementById('reset-password-link').addEventListener('click', function() {
+                fetch('/reset_password_plain')
+                    .then(response => response.text())
+                    .then(data => {
+                        mainContent.innerHTML = `<div class="external-content">${data}</div>`;
+                        executeScripts(mainContent);
+                    })
+                    .catch(error => console.error('Error loading reset password:', error));
+            });
+
+            function executeScripts(container) {
+                const scripts = container.querySelectorAll('script');
+                scripts.forEach(script => {
+                    const newScript = document.createElement('script');
+                    if (script.src) {
+                        newScript.src = script.src;
+                        newScript.onload = () => {
+                            if (script.dataset.onload) {
+                                eval(script.dataset.onload);
+                            }
+                        };
+                    } else {
+                        newScript.textContent = script.textContent;
+                    }
+                    document.head.appendChild(newScript).parentNode.removeChild(newScript);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

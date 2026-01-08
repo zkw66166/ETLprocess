@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _('注册') }}{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="rectangle-notch">
+       <a href="{{ url_for('routes.login') }}" class="rectangle-notch-text">{{ _('登录') }}</a>
+   </div>
+
+    <h1>{{ _('注册') }}</h1>
+    <form id="registerForm" method="POST" action="{{ url_for('routes.register') }}">
+        {{ form.hidden_tag() }}
+
+        <div class="form-group">
+            {{ form.username.label }}
+            {{ form.username(class="form-control") }}
+            {% for error in form.username.errors %}
+                <div class="error-message text-orange">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.password.label }}
+            <div class="input-group password-container">
+                {{ form.password(class="form-control password-input") }}
+                <div class="input-group-append">
+                    <span class="input-group-text">
+                        <img src="/static/images/visible.png " class="toggle-password" id="togglePassword1" alt="显示密码图标">
+                    </span>
+                </div>
+            </div>
+            {% for error in form.password.errors %}
+                <div class="error-message text-orange">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.confirm_password.label }}
+            <div class="input-group password-container">
+                {{ form.confirm_password(class="form-control password-input") }}
+                <div class="input-group-append">
+                    <span class="input-group-text">
+                        <img src="/static/images/visible.png " class="toggle-password" id="togglePassword2" alt="显示密码图标">
+                    </span>
+                </div>
+            </div>
+            {% for error in form.confirm_password.errors %}
+                <div class="error-message text-orange">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            <label for="country_code_phone">{{ form.country_code.label }} / {{ form.phone.label }}</label>
+            <div id="country_code_phone" class="d-flex">
+                {{ form.country_code(class="form-control w-auto") }}
+                {{ form.phone(class="form-control") }}
+            </div>
+            {% for error in form.phone.errors %}
+                <div class="error-message text-orange">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.email.label }}
+            {{ form.email(id="email", class="form-control") }}
+            {% for error in form.email.errors %}
+                <div class="error-message text-orange">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            <label for="verification_code_group">{{ form.verification_code.label }}</label>
+            <div id="verification_code_group" class="d-flex">
+                {{ form.verification_code(class="form-control w-8char") }}
+                <button type="button" id="sendVerificationCode" class="btn btn-secondary">{{ _('发送验证码') }}</button>
+                <span id="countdown-label" class="ml-2"></span>
+            </div>
+            {% for error in form.verification_code.errors %}
+                <div class="error-message text-orange">{{ error }}</div>
+            {% endfor %}
+            <div id="verification_code-error" class="error-message"></div>
+        </div>
+
+        <div class="form-group">
+            {{ form.submit(class="btn btn-primary btn-fullwidth") }}
+        </div>
+    </form>
+
+    <p class="mt-4"><a href="{{ url_for('routes.login') }}" class="login-link">{{ _('已有账号？立即登录') }}</a></p>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- <script src="{{ url_for('static', filename='js/login.js') }}"></script> -->
+<script src="{{ url_for('static', filename='js/change_language.js') }}"></script>
+<script src="{{ url_for('static', filename='js/show_floatingbar.js') }}"></script>
+<script src="{{ url_for('static', filename='js/validate_email.js') }}"></script>
+<script src="{{ url_for('static', filename='js/show_password.js') }}"></script>
+
+{% endblock %}

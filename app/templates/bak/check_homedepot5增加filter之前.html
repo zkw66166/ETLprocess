@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homedepot测卡</title>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 95%;
+            margin: 20px auto;
+            background-color: #ffffff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .header .breadcrumbs {
+            font-size: 16px;
+            color: #fff;
+        }
+        .header .contact {
+            font-size: 16px;
+            color: #fff;
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ccc;
+            margin-bottom: 20px;
+        }
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-bottom: none;
+            cursor: pointer;
+            background-color: #f9f9f9;
+            font-size: 14px;
+        }
+        .tab.active {
+            background-color: #4caf50;
+            color: #fff;
+        }
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .stat {
+            flex: 1 1 calc(16.66% - 10px); /* 默认每行显示6个卡 */
+            text-align: center;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin: 5px;
+            font-size: 12px;
+            box-sizing: border-box;
+        }
+        .stat span {
+            font-size: 18px;
+        }
+        .buttons {
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: 20px;
+        }
+        .buttons button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+            font-size: 14px;
+        }
+        .buttons .add { background-color: #4caf50; color: #fff; }
+        .buttons .export { background-color: #2196f3; color: #fff; }
+        .buttons .clear { background-color: #f44336; color: #fff; }
+        .table-container {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+        th, td {
+            padding: 8px;
+            text-align: center;
+        }
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .stat {
+                flex: 1 1 calc(16.66% - 10px); /* 每行显示6个卡 */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stat {
+                flex: 1 1 calc(25% - 10px); /* 每行显示4个卡 */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stat {
+                flex: 1 1 calc(33.33% - 10px); /* 每行显示3个卡 */
+            }
+
+            .tab:nth-child(2),
+            .tab:nth-child(3),
+            .tab:nth-child(4),
+            .tab:nth-child(5) {
+                display: none;
+            }
+        }
+        select {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        /* 弹窗样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgb(0,0,0);
+            background-color: rgba(0,0,0,0.4);
+            padding-top: 60px;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 600px;
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        textarea {
+            width: 100%;
+            height: 200px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            resize: vertical;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="breadcrumbs">测卡 / Homedepot测卡</div>
+            <div class="contact">
+                <span id="username">andy647</span> |
+                <span>service_acchart@hotmail.com</span>
+            </div>
+        </div>
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab(0)">Homedepot测卡</div>
+            <div class="tab" onclick="switchTab(1)">Bestbuy测卡</div>
+            <div class="tab" onclick="switchTab(2)">沃尔玛测卡</div>
+            <div class="tab" onclick="addTab()">+</div>
+        </div>
+        <div class="stats">
+            <div class="stat">
+                余额点数<br>
+                <span style="color: #4caf50;">3,990</span><br>
+                <a href="#" style="text-decoration: none; color: #2196f3;">充值</a>
+            </div>
+            <div class="stat">
+                查询进度<br>
+                <span>0/0</span>
+            </div>
+            <div class="stat">
+                正常数量<br>
+                <span style="color: #4caf50;">0</span>
+            </div>
+            <div class="stat">
+                已被兑换数量<br>
+                <span style="color: #f44336;">0</span>
+            </div>
+            <div class="stat">
+                未知数量<br>
+                <span style="color: #ff9800;">0</span>
+            </div>
+            <div class="stat">
+                无效数量<br>
+                <span>0</span>
+            </div>
+        </div>
+        <div class="buttons">
+            <button class="add" onclick="openModal()">添加</button>
+            <button class="export" onclick="exportItems()">导出</button>
+            <button class="clear" onclick="clearItems()">清空</button>
+            <div style="margin-left: auto;">
+                <select>
+                    <option>请选择</option>
+                    <option value="all">全部</option>
+                    <option value="inquiry">查询中</option>
+                    <option value="normal">正常</option>
+                    <option value="invalid">无效</option>
+                    <option value="redeemed">已被兑换</option>
+                    <option value="unknown">未知</option>
+                </select>
+                <button onclick="filterTable()">查询</button>
+            </div>
+        </div>
+        <div class="table-container">
+            <table id="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>用户</th>
+                        <th>卡号</th>
+                        <th>Pin</th>
+                        <th>国家</th>
+                        <th>结果</th>
+                        <th>余额</th>
+                        <th>查询时间</th>
+                        <th>完成时间</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <tr>
+                        <td>115013</td>
+                        <td>andy647</td>
+                        <td>98082450104116630928092</td>
+                        <td>4925</td>
+                        <td>美国(us)</td>
+                        <td>无效</td>
+                        <td>0.0000</td>
+                        <td>2024-05-08 21:48:11</td>
+                        <td>2024-05-08 21:50:00</td>
+                    </tr>
+                    <tr>
+                        <td>110559</td>
+                        <td>andy647</td>
+                        <td>98081403178194410960248</td>
+                        <td>4639</td>
+                        <td>美国(us)</td>
+                        <td style="color: #f44336;">已被兑换</td>
+                        <td>0.0000</td>
+                        <td>2024-05-07 13:33:21</td>
+                        <td>2024-05-07 13:35:10</td>
+                    </tr>
+                    <tr>
+                        <td>108887</td>
+                        <td>andy647</td>
+                        <td>9808245011823987984382</td>
+                        <td>9550</td>
+                        <td>美国(us)</td>
+                        <td>无效</td>
+                        <td>0.0000</td>
+                        <td>2024-05-07 00:40:10</td>
+                        <td>2024-05-07 00:41:10</td>
+                    </tr>
+                    <tr>
+                        <td>104575</td>
+                        <td>andy647</td>
+                        <td>9806181004943839997415</td>
+                        <td>4466</td>
+                        <td>美国(us)</td>
+                        <td style="color: #4caf50;">正常</td>
+                        <td>1.6100</td>
+                        <td>2024-05-05 03:44:26</td>
+                        <td>2024-05-05 03:45:16</td>
+                    </tr>
+                    <tr>
+                        <td>104574</td>
+                        <td>andy647</td>
+                        <td>9808245010972477384831</td>
+                        <td>1809</td>
+                        <td>美国(us)</td>
+                        <td>无效</td>
+                        <td>0.0000</td>
+                        <td>2024-05-05 03:34:26</td>
+                        <td>2024-05-05 03:35:37</td>
+                    </tr>
+                    <tr>
+                        <td>104573</td>
+                        <td>andy647</td>
+                        <td>98082493165421897042</td>
+                        <td>5388</td>
+                        <td>美国(us)</td>
+                        <td>无效</td>
+                        <td>0.0000</td>
+                        <td>2024-05-05 03:24:36</td>
+                        <td>2024-05-05 03:26:31</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="footer">
+            <div>共 6 条</div>
+            <div>
+                <button onclick="prevPage()">前往</button>
+                <span>1</span>
+                <button onclick="nextPage()">页</button>
+                <button onclick="nextPage()">下一页</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 弹窗 -->
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>添加卡号信息</h2>
+            <textarea id="cardInput" placeholder="每行一个卡号和一个pin，卡号和pin用空格隔开。卡号要求10至20位纯数字，pin要求3-6位纯数字。"></textarea>
+            <button onclick="submitCards()">提交</button>
+            <div id="message"></div>
+        </div>
+    </div>
+
+    <!-- 引入 SheetJS 库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
+
+    <script>
+        function switchTab(index) {
+            var tabs = document.getElementsByClassName('tab');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            tabs[index].classList.add('active');
+        }
+
+        function addTab() {
+            alert('添加新标签页功能尚未实现');
+        }
+
+        function openModal() {
+            document.getElementById('myModal').style.display = "block";
+        }
+
+        function closeModal() {
+            document.getElementById('myModal').style.display = "none";
+        }
+
+        function addItem() {
+            openModal();
+        }
+
+        function exportItems() {
+            var table = document.getElementById('data-table');
+            var username = document.getElementById('username').textContent;
+            var pageTitle = document.title;
+            var now = new Date();
+            var datetime = now.getFullYear() + '-' +
+                           ('0' + (now.getMonth() + 1)).slice(-2) + '-' +
+                           ('0' + now.getDate()).slice(-2) + ' ' +
+                           ('0' + now.getHours()).slice(-2) + '-' +
+                           ('0' + now.getMinutes()).slice(-2) + '-' +
+                           ('0' + now.getSeconds()).slice(-2);
+            var filename = username + ' ' + pageTitle + ' ' + datetime + '.xlsx';
+
+            var workbook = XLSX.utils.table_to_book(table, {sheet: "Sheet1"});
+            XLSX.writeFile(workbook, filename);
+        }
+
+        // function clearItems() {
+        //     var tableBody = document.getElementById('table-body');
+        //     tableBody.innerHTML = '';
+        //     alert('已清空所有条目');
+        // }
+
+        function clearItems() {
+            var tableBody = document.getElementById('table-body');
+            if (confirm("您确定要清空所有数据吗？")) {
+            tableBody.innerHTML = '';
+            // alert('已清空所有条目');
+          }
+        }
+
+        function searchItems() {
+            alert('查询功能尚未实现');
+        }
+
+        function prevPage() {
+            alert('前往上一页功能尚未实现');
+        }
+
+        function nextPage() {
+            alert('前往下一页功能尚未实现');
+        }
+
+        function submitCards() {
+            var input = document.getElementById('cardInput').value;
+            var lines = input.split('\n');
+            var isValid = true;
+            var message = '';
+
+            lines.forEach(function(line, index) {
+                var parts = line.trim().split(/\s+/);
+                if (parts.length !== 2) {
+                    isValid = false;
+                    message += `格式错误在第 ${index + 1} 行: ${line}<br>`;
+                    return;
+                }
+
+                var cardNumber = parts[0];
+                var pin = parts[1];
+
+                if (!/^\d{10,20}$/.test(cardNumber)) {
+                    isValid = false;
+                    message += `卡号错误在第 ${index + 1} 行: ${cardNumber}<br>`;
+                }
+                if (!/^\d{3,6}$/.test(pin)) {
+                    isValid = false;
+                    message += `PIN错误在第 ${index + 1} 行: ${pin}<br>`;
+                }
+            });
+
+            if (isValid) {
+                message = '提交成功';
+            }
+
+            document.getElementById('message').innerHTML = message;
+        }
+
+        function filterTable() {
+            var filter = document.getElementById('filter').value;
+            var rows = document.querySelectorAll('tbody tr');
+
+            rows.forEach(function(row) {
+                var result = row.cells[5].innerText;
+
+                if (filter === 'all') {
+                    row.style.display = '';
+                } else if (filter === 'querying' && result === '查询中') {
+                    row.style.display = '';
+                } else if (filter === 'normal' && result === '正常') {
+                    row.style.display = '';
+                } else if (filter === 'invalid' && result === '无效') {
+                    row.style.display = '';
+                } else if (filter === 'redeemed' && result === '已被兑换') {
+                    row.style.display = '';
+                } else if (filter === 'unknown' && result === '未知') {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

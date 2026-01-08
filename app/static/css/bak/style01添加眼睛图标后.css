@@ -1,0 +1,276 @@
+/* 全局样式 */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+header {
+    background: linear-gradient(to bottom, #0d1a33, #4a90e2); /* 更明显的渐变，上深下浅 */
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    position: relative; /* 为绝对定位元素提供参考 */
+}
+.logo-container {
+    display: flex;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    font-size: 24px; /* 根据需要调整大小 */
+    font-weight: bold;
+    font-style: italic;
+}
+.logo-container .silver {
+    color: silver; /* 银色 */
+}
+.logo-container .orange {
+    color: #FF6600; /* 橙色 */
+}
+.language-container {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 10px; /* 调整这个值来改变语言切换按钮的位置 */
+}
+.language-switch {
+    display: flex;
+    justify-content: center;
+}
+.language-switch button {
+    margin-left: 10px;
+    padding: 10px;
+    background: none;
+    border: none; /* 去掉边框 */
+    color: white;
+    cursor: pointer;
+}
+.language-switch button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+.user-menu {
+    position: relative;
+}
+.user-menu button {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+.user-menu-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: white;
+    color: black;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+.user-menu-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+.user-menu-content a:hover {
+    background-color: #ddd;
+}
+.user-menu button:hover + .user-menu-content, .user-menu-content:hover {
+    display: block;
+}
+main {
+    padding: 2rem;
+}
+.form-container {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    max-width: 450px;
+    margin: 0 auto;
+    position: relative; /* 使三角形相对于表单容器定位 */
+}
+.form-group {
+    margin-bottom: 1rem;
+}
+/* 调整输入框的字体大小和内边距 */
+.form-control {
+    width: 100%;
+    padding: 0.4rem 0.5rem; /* 减小上下边缘之间的空隙 */
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    box-sizing: border-box;
+    font-size: 1.0rem; /* 增大字体 */
+}
+/* 特定样式：国家代码显示框 */
+.form-control.w-auto {
+    width: auto;
+    height: 30px; /* 调整高度 */
+    font-size: 0.75rem; /* 调整字体大小 */
+    margin-right: 10px; /* 保持与其他表单元素的间距一致 */
+}
+.d-flex {
+    display: flex;
+    align-items: center;
+}
+.form-control.w-8char {
+    width: 8ch;
+    margin-right: 10px;
+}
+.btn {
+    display: inline-block;
+    /* background: linear-gradient(to top, #4a90e2, #a3c9f9); /* 调整后的浅蓝渐变 4f95eb #0d1a33 */ */
+    background: linear-gradient(to top, #4f95eb, #99bfed); /* 调整后的浅蓝渐变 */
+    color: #fff;
+    padding: 0.5rem 1rem; /* 调整按钮高度 */
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    box-sizing: border-box;
+    font-size: 1rem; /* 调整按钮文字大小 */
+}
+.btn-primary {
+    background: linear-gradient(to top, #4f95eb, #99bfed); /* 调整后的浅蓝渐变 */
+}
+.btn-fullwidth {
+    width: 100%; /* 按钮宽度与输入框一致 */
+}
+/* 保持发送验证码按钮的原始样式 */
+.btn-secondary {
+    /* background-color: #007bff; */
+    background: linear-gradient(to top, #4f95eb, #99bfed); /* 调整后的浅蓝渐变 */
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+.alert {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 3px;
+}
+.alert-success {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+.alert-danger {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+}
+.form-links {
+    margin-top: 1rem;
+    text-align: center;
+}
+.form-links a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.form-links.text-right {
+    text-align: right !important;
+}
+.welcome-container {
+    text-align: center;
+}
+.footer {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    z-index: 1000;  /* 确保它在最上层 */
+}
+.content {
+    padding-bottom: 60px;  /* 根据 footer 的高度进行调整 */
+}
+.error-message {
+    color: orange;
+    font-size: 0.9em;
+    margin-top: 0.2em;
+}
+.user-menu-content.show {
+    display: block;
+}
+/* 长方形去掉左下角 */
+.rectangle-notch {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 140px; /* 调整宽度 */
+    height: 50px; /* 调整高度 */
+    background: linear-gradient(to top, #4f95eb, #99bfed); /* 调整后的渐变色 */
+    clip-path: polygon(100% 0, 0 0, 100% 100%); /* 去掉左下角 */
+    z-index: 2; /* 确保在表单上 */
+}
+.rectangle-notch-text {
+    position: absolute;
+    top: 1px; /* 调整文字位置 */
+    right: 10px; /* 文字紧贴右边 */
+    color: white;
+    font-size: 16px; /* 调整文字大小 */
+    text-align: right;
+    text-decoration: none;
+    z-index: 3; /* 确保文字在矩形上 */
+}
+.rectangle-notch-text:hover {
+    color: #ffcc00;
+}
+/* 调整跳转链接样式 */
+.d-flex {
+    display: flex;
+}
+.justify-content-between {
+    justify-content: space-between;
+}
+.mt-3 {
+    margin-top: 1.5rem; /* 控制“忘记密码？”和“没有账号？注册”与登录按钮的距离 */
+}
+.mt-4 {
+    margin-top: 1.2rem; /* 控制“已有账户？请登录”与注册按钮之间的距离 */
+}
+.form-container {
+    margin-top: 0.1rem; /* 控制整个登录窗体与页头的距离 */
+    padding-top: 0.5rem; /* 调整内部顶部空隙 */
+}
+h1 {
+    margin-top: 0.7rem; /* 减少“注册”标题的上边距 */
+}
+.login-link:link, .login-link:visited {
+    color: #007bff; /* 链接为蓝色 */
+    text-decoration: none; /* 去掉下划线 */
+}
+.login-link:hover, .login-link:active {
+    color: #0056b3; /* 链接在悬停和激活时变为稍深的蓝色 */
+    /* text-decoration: underline; /* 悬停时显示下划线 */
+}
+
+.password-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-input {
+    padding-right: 40px; /* 留出图标位置 */
+}
+
+.toggle-password {
+    position: absolute;
+    width: 20px; /* 调整图标大小 */
+    height: 20px; /* 调整图标大小 */
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+}

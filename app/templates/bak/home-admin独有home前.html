@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="{{ g.locale }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main_style.css') }}">
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/all.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/user_icon.css') }}">
+
+</head>
+<body>
+<header>
+    <div class="logo-container">
+        <span class="silver">Ac</span><span class="orange">cha</span><span class="silver">rt</span>
+    </div>
+
+    {% if current_user.is_authenticated %}
+        <div class="user-menu">
+            <img src="{{ url_for('static', filename='images/user_icon.png') }}" alt="User Icon">
+            <button>{{ current_user.username }}</button>
+            <div class="user-menu-content">
+                {% if current_user.username == 'admin' %}
+                    <a href="{{ url_for('routes.admin_balance') }}">{{ _('管理余额') }}</a>
+                {% endif %}
+                <a href="{{ url_for('routes.balance') }}">{{ _('我的余额') }}</a>
+                <a href="{{ url_for('routes.logout') }}">{{ _('登出') }}</a>
+            </div>
+        </div>
+    {% endif %}
+</header>
+
+<nav id="navigation-bar">
+    <h4>Sorry, The bonus points provided upon registration are insufficient for the next visit, please contact the administrator at：<a href="mailto:service_acchart@hotmail.com?subject=Balance%20Inquiry">service_acchart@hotmail.com</a></h4>
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="flash-messages">
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+<div class="centered-link">
+    <a href="{{ url_for('routes.balance') }}">{{ _('我的余额') }}</a>
+</div>
+
+<main>
+    <iframe id="content-frame" src=""></iframe>
+</main>
+
+<script src="{{ url_for('static', filename='js/change_language.js') }}"></script>
+<script src="{{ url_for('static', filename='js/home_loadiframe.js') }}"></script>
+<!-- <script>
+    function loadIframe(url) {
+        document.getElementById('content-frame').src = url;
+        document.getElementById('navigation-bar').style.display = 'none';
+        document.getElementById('content-frame').style.height = 'calc(100vh - 80px)';
+    }
+
+    document.addEventListener('DOMContentLoaded', (event) => {
+        const userMenuButton = document.querySelector('.user-menu button');
+        const userMenuContent = document.querySelector('.user-menu-content');
+
+        if (userMenuButton) {
+            userMenuButton.addEventListener('click', () => {
+                userMenuContent.classList.toggle('show');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!userMenuButton.contains(e.target) && !userMenuContent.contains(e.target)) {
+                    userMenuContent.classList.remove('show');
+                }
+            });
+        }
+    });
+
+    function changeLanguage(lang) {
+        console.log('Language changed to:', lang);
+    }
+</script> -->
+</body>
+</html>

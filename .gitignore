@@ -1,0 +1,29 @@
+# 虚拟环境（覆盖所有可能的名字）
+venv/
+env/
+.venv/
+ENV/
+
+# 你的项目特定目录
+exports/
+bak-project119/
+build/
+dist/
+excel/
+excelPaser/
+processed_balance_sheets/
+*.log
+
+# 编译文件与临时文件
+__pycache__/
+*.py[cod]
+*.class
+*.so
+.Python
+*.bat
+.DS_Store
+
+# 数据库与本地配置
+*.db
+*.sqlite3
+.env

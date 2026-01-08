@@ -1,0 +1,142 @@
+from flask import Blueprint, render_template, url_for, flash, redirect, request, jsonify, session, g, current_app
+from flask_login import login_user, current_user, logout_user, login_required
+from app import db, bcrypt
+from app.forms import RegistrationForm, LoginForm, ResetPasswordRequestForm, BalanceForm
+from app.models import User, VerificationCode
+from app.email import send_verification_email
+import random
+from datetime import datetime, timedelta
+from flask_babel import gettext as _
+
+bp = Blueprint('routes', __name__)
+
+@bp.route("/")
+def index():
+    if current_user.is_authenticated:
+        return redirect(url_for('routes.home'))
+    return redirect(url_for('routes.login'))
+
+@bp.route("/login", methods=['GET', 'POST'])
+def login():
+    if current_user.is_authenticated:
+        return redirect(url_for('routes.home'))
+    form = LoginForm()
+    if form.validate_on_submit():
+        user = User.query.filter((User.email == form.username_or_email.data) | (User.username == form.username_or_email.data)).first()
+        if user and bcrypt.check_password_hash(user.password, form.password.data):
+            login_user(user)
+            next_page = request.args.get('next')
+            return redirect(next_page) if next_page else redirect(url_for('routes.home'))
+        else:
+            if not user:
+                flash(_('该用户名或邮箱未注册。'), 'danger')
+            else:
+                flash(_('登录失败。请检查用户名/邮箱和密码。'), 'danger')
+    return render_template('login.html', title=_('登录'), form=form)
+
+@bp.route("/register", methods=['GET', 'POST'])
+def register():
+    if current_user.is_authenticated:
+        return redirect(url_for('routes.home'))
+    form = RegistrationForm()
+    if form.validate_on_submit():
+        verification = VerificationCode.query.filter_by(email=form.email.data, code=form.verification_code.data).first()
+        if verification and (datetime.utcnow() - verification.created_at) < timedelta(minutes=2):
+            hashed_password = bcrypt.generate_password_hash(form.password.data).decode('utf-8')
+            phone = form.country_code.data + form.phone.data
+            user = User(username=form.username.data, email=form.email.data, password=hashed_password, phone=phone)
+            db.session.add(user)
+            db.session.delete(verification)
+            db.session.commit()
+            flash(_('您的账户已创建！现在您可以登录了。'), 'success')
+            return redirect(url_for('routes.login'))
+        else:
+            form.verification_code.errors.append(_('验证码无效或已过期。'))
+    return render_template('register.html', title=_('注册'), form=form)
+
+@bp.route('/balance', methods=['GET', 'POST'])
+@login_required
+def balance():
+    form = BalanceForm()
+    if form.validate_on_submit():
+        # 处理表单提交逻辑
+        pass
+    return render_template('balance.html', title='我的余额', form=form)
+
+@bp.route("/logout")
+def logout():
+    logout_user()
+    return redirect(url_for('routes.login'))
+
+@bp.route("/home")
+@login_required
+def home():
+    return render_template('home.html', title=_('主页'))
+
+@bp.route("/reset_password", methods=['GET', 'POST'])
+def reset_password():
+    if current_user.is_authenticated:
+        return redirect(url_for('routes.home'))
+    form = ResetPasswordRequestForm()
+    if form.validate_on_submit():
+        user = User.query.filter_by(email=form.email.data).first()
+        if user:
+            verification = VerificationCode.query.filter_by(email=form.email.data, code=form.verification_code.data).first()
+            if verification and (datetime.utcnow() - verification.created_at) < timedelta(minutes=2):
+                hashed_password = bcrypt.generate_password_hash(form.new_password.data).decode('utf-8')
+                user.password = hashed_password
+                db.session.commit()
+                flash(_('您的密码已重置！现在您可以登录了。'), 'success')
+                return redirect(url_for('routes.login'))
+            else:
+                form.verification_code.errors.append(_('验证码无效或已过期。'))
+    return render_template('reset_password.html', title=_('重置密码'), form=form)
+
+@bp.route("/send_verification_code", methods=['POST'])
+def send_verification_code():
+    data = request.get_json()
+    email = data.get('email')
+    if not email:
+        return jsonify({'error': 'Invalid email address'}), 400
+
+    # 检查是否在短时间内已经发送过验证码
+    time_limit = datetime.utcnow() - timedelta(minutes=2)
+    recent_verification = VerificationCode.query.filter_by(email=email).filter(VerificationCode.created_at > time_limit).first()
+    if recent_verification:
+        return jsonify({'error': '验证码已发送，请稍后再试。'}), 400
+
+    code = random.randint(1000, 9999)
+    verification_code = VerificationCode(email=email, code=code)
+    db.session.add(verification_code)
+    db.session.commit()
+
+    if send_verification_email(email, code):
+        return jsonify({'message': _('验证码已发送。')}), 200
+    else:
+        return jsonify({'error': '发送验证码失败，请稍后再试。'}), 500
+
+@bp.route("/check_email_registered", methods=['POST'])
+def check_email_registered():
+    data = request.get_json()
+    email = data.get('email')
+    if not email:
+        return jsonify({'error': 'Invalid email address'}), 400
+
+    user = User.query.filter_by(email=email).first()
+    if user:
+        return jsonify({'registered': True}), 200
+    else:
+        return jsonify({'registered': False}), 200
+
+# 语言切换路由
+@bp.route("/change_language", methods=['POST'])
+def change_language():
+    language = request.form.get('language')
+    if language:
+        session['language'] = language
+        return jsonify({'message': _('语言已切换'), 'reload': True})  # 添加 reload 标志
+    return jsonify({'message': _('语言切换失败')}), 400
+
+@bp.before_app_request
+def before_request():
+    g.locale = str(current_app.get_locale())

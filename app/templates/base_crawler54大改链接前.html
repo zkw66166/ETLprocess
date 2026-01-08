@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Website{% endblock %}</title>
+    <!-- <link rel="stylesheet" href="{{ url_for('static', filename='css/home_style.css') }}"> -->
+
+    <style>
+        body {
+            display: flex !important;
+            flex-direction: column !important;
+            margin: 0 !important;
+            font-family: Arial, sans-serif !important;
+        }
+        header {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            background-color: #1967d2 !important;
+            color: white !important;
+            width: 100% !important;
+            height: 50px !important;
+            padding: 0 20px !important;
+            box-sizing: border-box !important;
+        }
+        .left-section {
+            display: flex !important;
+            align-items: center !important;
+        }
+
+        header .menu-icon {
+            cursor: pointer !important;
+            margin-right: 20px !important;
+        }
+        .menu-icon div {
+            width: 25px !important;
+            height: 3px !important;
+            background-color: white !important;
+            margin: 4px 0 !important;
+        }
+        header .logo {
+            display: flex !important;
+            align-items: center !important;
+        }
+        header .logo img {
+            height: 40px !important;
+            margin-right: 10px !important;
+        }
+        .main-container {
+            display: flex !important;
+            flex-grow: 1 !important;
+        }
+        .username-menu {
+            position: relative !important;
+            display: inline-block !important;
+        }
+        .user-menu img {
+            width: 20px !important;
+            height: 20px !important;
+            vertical-align: middle !important;
+            margin-right: 5px !important;
+        }
+        .user-menu button {
+            background: none !important;
+            border: none !important;
+            color: white !important;
+            cursor: pointer !important;
+            font: inherit !important;
+        }
+        .user-menu-content {
+            display: none !important;
+            position: absolute !important;
+            right: 0 !important;
+            background-color: #f9f9f9 !important;
+            min-width: 160px !important;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2) !important;
+            z-index: 1 !important;
+        }
+        .user-menu-content a {
+            color: black !important;
+            padding: 12px 16px !important;
+            text-decoration: none !important;
+            display: block !important;
+        }
+        .user-menu-content a:hover {
+            background-color: #f1f1f1 !important;
+        }
+        .user-menu:hover .user-menu-content {
+            display: block !important;
+        }
+
+        .logo-container {
+            display: flex !important;
+            align-items: center !important;
+            font-family: Arial, sans-serif !important;
+            font-size: 24px !important; /* 根据需要调整大小 */
+            font-weight: bold !important;
+            font-style: italic !important;
+        }
+        .logo-container .silver {
+            color: silver; /* 银色 */
+        }
+        .logo-container .orange {
+            color: #FF6600; /* 橙色 */
+        }
+        /* .spacer {
+            flex-grow: 10 !important;
+        } */
+
+        nav {
+            width: 180px !important;
+            background: white !important;
+            color: black !important;
+            overflow: auto !important;
+            transition: width 0.3s !important;
+            position: relative !important;
+            padding-top: 0 !important;
+            margin-top: 0 !important;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1) !important;
+        }
+        nav ul {
+            list-style-type: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+        nav ul li {
+            padding: 10px !important;
+            text-align: left !important;
+            cursor: pointer !important;
+        }
+        nav ul li:hover {
+            background-color: #f0f0f0 !important;
+        }
+        nav ul li.selected {
+            background-color: #1967d2 !important;
+            color: white !important;
+        }
+        nav ul li a {
+            color: black !important;
+            text-decoration: none !important;
+            display: block !important;
+            width: 100% !important;
+            height: 100% !important;
+        }
+        .content {
+            flex-grow: 1 !important;
+            padding: 20px !important;
+            background-color: #f8f9fa !important;
+        }
+        .collapsed {
+            width: 0 !important;
+            overflow: hidden !important;
+        }
+        table {
+            width: 100% !important;
+            border-collapse: collapse !important;
+            margin-top: 20px !important;
+        }
+        table, th, td {
+            border: 1px solid #ddd !important;
+        }
+        th, td {
+            padding: 8px !important;
+            text-align: left !important;
+        }
+        th {
+            background-color: #f2f2f2 !important;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9 !important;
+        }
+        tr:hover {
+            background-color: #f1f1f1 !important;
+        }
+        .btn {
+            display: inline-block !important;
+            padding: 6px 12px !important;
+            margin: 4px 2px !important;
+            text-align: center !important;
+            text-decoration: none !important;
+            cursor: pointer !important;
+            border-radius: 4px !important;
+            font-size: 12px !important;
+        }
+        .btn-primary {
+            background-color: #007bff !important;
+            color: white !important;
+            border: none !important;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3 !important;
+        }
+        .btn-danger {
+            background-color: #dc3545 !important;
+            color: white !important;
+            border: none !important;
+        }
+        .btn-danger:hover {
+            background-color: #c82333 !important;
+        }
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column !important;
+            }
+            nav {
+                width: 100% !important;
+                display: none !important;
+            }
+            nav ul {
+                display: flex !important;
+                flex-direction: column !important;
+                width: 100% !important;
+            }
+            nav ul li {
+                text-align: left !important;
+            }
+            nav ul li a {
+                display: block !important;
+                padding: 10px 20px !important;
+            }
+            nav.show {
+                display: block !important;
+                position: absolute !important;
+                top: 50px !important;
+                left: 0 !important;
+                width: 100% !important;
+                background: white !important;
+            }
+        }
+        .left-edge, .right-edge {
+            position: fixed !important;
+            top: 50px !important;
+            bottom: 0 !important;
+            width: 30px !important;
+            z-index: 1000 !important;
+            cursor: pointer !important;
+        }
+        .left-edge {
+            left: 0 !important;
+        }
+        .right-edge {
+            right: 0 !important;
+        }
+        .sidebar-right-edge {
+            position: absolute !important;
+            top: 0 !important;
+            bottom: 0 !important;
+            right: -30px !important;
+            width: 30px !important;
+            z-index: 1000 !important;
+            cursor: pointer !important;
+        }
+    </style>
+</head>
+<body>
+  <header>
+    <div class="left-section">
+        <div class="menu-icon" onclick="toggleSidebar()">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <div class="logo-container">
+            <span class="silver">Ac</span><span class="orange">cha</span><span class="silver">rt</span>
+        </div>
+    </div>
+
+    {% if current_user.is_authenticated %}
+    <div class="user-menu">
+          <img src="{{ url_for('static', filename='images/user_icon.png') }}" alt="User Icon">
+          <button>{{ current_user.username }}</button>
+          <div class="user-menu-content">
+              <a href="{{ url_for('routes.logout') }}">{{ _('登出') }}</a>
+          </div>
+    </div>
+    {% endif %}
+  </header>
+
+    <div class="main-container">
+        <nav id="sidebar">
+            <ul>
+                <!-- <li id="home"><a href="{{ url_for('routes.index') }}">我的首页</a></li> -->
+                <li id="main"><a href="{{ url_for('routes.index') }}">主页</a></li>
+                <li id="history"><a href="{{ url_for('routes.list_user_tables') }}">历史查询记录</a></li>
+                <li id="homedepot"><a href="{{ url_for('routes.index') }}">Homedepot测卡</a></li>
+                <li id="walmart"><a href="{{ url_for('routes.index') }}">Walmart测卡</a></li>
+                <li id="lululemon"><a href="{{ url_for('routes.index') }}">Lulu Lemon测卡</a></li>
+                <li id="bestbuy"><a href="{{ url_for('routes.index') }}">Bestbuy测卡</a></li>
+                <li id="sephora"><a href="{{ url_for('routes.index') }}">Sephora测卡</a></li>
+                <li id="amazon"><a href="{{ url_for('routes.index') }}">Amazon测卡</a></li>
+                <li id="macys"><a href="{{ url_for('routes.index') }}">Macys测卡</a></li>
+                <li id="nike"><a href="{{ url_for('routes.index') }}">Nike测卡</a></li>
+                <li id="razer"><a href="{{ url_for('routes.index') }}">Razer测卡</a></li>
+                <li id="google"><a href="{{ url_for('routes.index') }}">Google测卡</a></li>
+                <li id="xbox"><a href="{{ url_for('routes.index') }}">Xbox测卡</a></li>
+                <li id="balance"><a href="{{ url_for('routes.index') }}">余额管理</a></li>
+                <li id="my-balance"><a href="{{ url_for('routes.index') }}">我的余额</a></li>
+                <li id="recharge"><a href="{{ url_for('routes.index') }}">充值记录</a></li>
+                <li id="payment"><a href="{{ url_for('routes.index') }}">支付明细</a></li>
+            </ul>
+            <div class="sidebar-right-edge" onclick="toggleSidebar()"></div>
+        </nav>
+        <div class="content">
+            <!-- <h2>Welcome to Acchart</h2>
+            <p>Sorry, you are not authorized to access this page, please contact the administrator at: <a href="mailto:service_acchart@hotmail.com">service_acchart@hotmail.com</a></p> -->
+            {% block content %}
+
+            {% endblock %}
+        </div>
+    </div>
+    <div class="left-edge" onclick="toggleSidebar()"></div>
+    <div class="right-edge" onclick="toggleSidebar()"></div>
+    <script>
+        function toggleSidebar() {
+            var sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('collapsed');
+            if (window.innerWidth <= 768) {
+                sidebar.classList.toggle('show');
+            }
+        }
+
+        // Function to set the selected menu item
+        function setSelectedMenuItem() {
+            var currentPath = window.location.pathname;
+            document.querySelectorAll('nav ul li').forEach(function(item) {
+                item.classList.remove('selected');
+            });
+            if (currentPath.includes('index')) {
+                document.getElementById('home').classList.add('selected');
+            } else if (currentPath.includes('list_user_tables')) {
+                var menuItem = document.querySelector('nav ul li a[href="' + currentPath + '"]').parentElement;
+                if (menuItem) {
+                    menuItem.classList.add('selected');
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            setSelectedMenuItem();
+        });
+
+        document.querySelectorAll('nav ul li').forEach(function(item) {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('nav ul li').forEach(function(li) {
+                    li.classList.remove('selected');
+                });
+                this.classList.add('selected');
+            });
+        });
+
+    </script>
+</body>
+</html>

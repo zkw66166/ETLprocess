@@ -1,0 +1,126 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    height: 100vh;
+    display: grid;
+    grid-template-rows: 50px 1fr;
+    grid-template-columns: 180px 1fr;
+    transition: grid-template-columns 0.3s ease;
+}
+.header {
+    grid-column: 1 / -1;
+    background: #0056b3;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+.username-menu {
+    position: relative;
+    display: inline-block;
+}
+.user-menu img {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    margin-right: 5px;
+}
+.user-menu button {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font: inherit;
+}
+.user-menu-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+.user-menu-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+.user-menu-content a:hover {
+    background-color: #f1f1f1;
+}
+.user-menu:hover .user-menu-content {
+    display: block;
+}
+.toggle-btn {
+    background: #fff;
+    color: #0056b3;
+    padding: 10px;
+    cursor: pointer;
+    position: fixed;
+    top: 50px;
+    left: 0;
+    z-index: 1000;
+    border: none;
+    font-size: 16px;
+    transition: opacity 0.3s ease;
+}
+.sidebar {
+    background: #fff;
+    color: #000;
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 50px);
+    width: 180px;
+}
+.sidebar.hidden {
+    transform: translateX(-180px);
+}
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+    overflow-y: auto;
+}
+.sidebar ul li {
+    padding: 10px 15px;
+    cursor: pointer;
+}
+.sidebar ul li:hover {
+    background: #f1f1f1;
+}
+.sidebar ul li a {
+    color: #000;
+    text-decoration: none;
+}
+.sidebar ul li.selected {
+    background: #0056b3;
+    color: white;
+}
+.sidebar ul li.selected a {
+    color: white;
+}
+.content {
+    padding: 20px;
+    overflow-y: auto;
+}
+.external-content {
+    width: 100%;
+}
+#reset-password-link {
+    color: #000;
+}
+.clickable-area {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 50px; /* 扩大可点击区域的宽度 */
+    height: 100%;
+    z-index: 999; /* 保证在其他元素之上 */
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0); /* 透明背景 */
+}

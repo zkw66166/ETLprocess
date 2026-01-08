@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="{{ g.locale }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main_style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/all.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/user_icon.css') }}">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        header {
+            width: 100%;
+            background-color: #f8f9fa;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        .logo-container {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .user-menu {
+            position: relative;
+            margin-right: 20px; /* 向左移动 */
+        }
+        .user-menu img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+        }
+        .user-menu button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            margin-left: 10px;
+        }
+        .user-menu-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            right: 0;
+            top: 100%;
+            min-width: 150px;
+            transform: translateX(-20px); /* 向左移动 */
+        }
+        .user-menu-content.show {
+            display: block;
+        }
+        .user-menu-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+        .user-menu-content a:hover {
+            background-color: #f1f1f1;
+        }
+        nav {
+            width: 200px;
+            background-color: #343a40;
+            color: white;
+            position: fixed;
+            top: 60px; /* 侧边栏距离顶部的距离 */
+            left: 0;
+            height: calc(100% - 60px); /* 减去页头的高度 */
+            overflow: auto;
+        }
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        nav li {
+            padding: 10px;
+            text-align: left;
+        }
+        nav li a {
+            color: white;
+            text-decoration: none;
+            display: block;
+        }
+        nav li a:hover {
+            background-color: #495057;
+        }
+        main {
+            margin-left: 200px; /* 侧边栏的宽度 */
+            padding: 80px 20px 20px; /* 包括顶部的页头高度 */
+        }
+        .product-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .product-card {
+            width: calc(33.33% - 20px);
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .product-card h3 {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+        .product-card a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .product-card a:hover {
+            text-decoration: underline;
+        }
+        .flash-message {
+            background-color: #ffeb3b;
+            padding: 10px;
+            border: 1px solid #fdd835;
+            margin: 10px 0;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo-container">
+        <span class="silver">Ac</span><span class="orange">cha</span><span class="silver">rt</span>
+    </div>
+
+    {% if current_user.is_authenticated %}
+        <div class="user-menu">
+            <img src="{{ url_for('static', filename='images/user_icon.png') }}" alt="User Icon">
+            <button>{{ current_user.username }}</button>
+            <div class="user-menu-content">
+                {% if current_user.username == 'admin' %}
+                    <a href="{{ url_for('routes.admin_balance') }}">{{ _('管理余额') }}</a>
+                {% endif %}
+                <a href="{{ url_for('routes.balance') }}">{{ _('我的余额') }}</a>
+                <a href="{{ url_for('routes.logout') }}">{{ _('登出') }}</a>
+            </div>
+        </div>
+    {% endif %}
+</header>
+
+<nav id="navigation-bar">
+    <ul>
+        <li><a href="#">亚马逊查询测卡</a></li>
+        <li><a href="#">Google测卡</a></li>
+        <li><a href="#">Xbox测卡</a></li>
+        <li><a href="#">Homedepot测卡</a></li>
+        <li><a href="#">Footlocker测卡</a></li>
+        <li><a href="#">PSN测卡</a></li>
+        <li><a href="#">eBay测卡</a></li>
+        <li><a href="#">Nike测卡</a></li>
+        <li><a href="#">macy's余额查询</a></li>
+        <li><a href="#">Google余额查询</a></li>
+        <li><a href="#">第五大道余额查询</a></li>
+        <li><a href="#">Homedepot余额查询</a></li>
+        <li><a href="#">Footlocker余额查询</a></li>
+        <li><a href="#">Sephora余额查询</a></li>
+    </ul>
+</nav>
+
+<main>
+    <div class="flash-message" id="flash-message">
+        Sorry, The bonus points provided upon registration are insufficient for the next visit, please contact the administrator at：<a href="mailto:service_acchart@hotmail.com?subject=Balance%20Inquiry">service_acchart@hotmail.com</a>
+    </div>
+
+    <div class="product-list">
+        <div class="product-card">
+            <h3>亚马逊查询测卡</h3>
+            <a href="#" class="flash-link">查看详情</a>
+        </div>
+        <div class="product-card">
+            <h3>Google测卡</h3>
+            <a href="#" class="flash-link">查看详情</a>
+        </div>
+        <div class="product-card">
+            <h3>Xbox测卡</h3>
+            <a href="#" class="flash-link">查看详情</a>
+        </div>
+        <div class="product-card">
+            <h3>Homedepot测卡</h3>
+            <a href="#" class="flash-link">查看详情</a>
+        </div>
+        <div class="product-card">
+            <h3>Footlocker测卡</h3>
+            <a href="#" class="flash-link">查看详情</a>
+        </div>
+        <div class="product-card">
+            <h3>PSN测卡</h3>
+            <a href="#" class="flash-link">查看详情</a>
+        </div>
+        <div class="product-card">
+            <h3>eBay测卡</h3>
+            <a href="#" class="flash-link">查看详情</a>
+        </div>
+        <div class="product-card">
+            <h3>Nike测卡</h3>
+            <a href="#" class="flash-link">查看详情</a>
+        </div>
+        <div class="product-card">
+            <h3>macy's余额查询</h3>
+            <a href="#" class="flash-link">查看详情</a>
+        </div>
+        <div class="product-card">
+            <h3>Google余额查询</h3>
+            <a href="#" class="flash-link">查看详情</a>
+        </div>
+        <div class="product-card">
+            <h3>第五大道余额查询</h3>
+            <a href="#" class="flash-link">查看详情</a>
+        </div>
+        <div class="product-card">
+            <h3>Homedepot余额查询</h3>
+            <a href="#" class="flash-link">查看详情</a>
+        </div>
+        <div class="product-card">
+            <h3>Footlocker余额查询</h3>
+            <a href="#" class="flash-link">查看详情</a>
+        </div>
+        <div class="product-card">
+            <h3>Sephora余额查询</h3>
+            <a href="#" class="flash-link">查看详情</a>
+        </div>
+    </div>
+</main>
+
+<script src="{{ url_for('static', filename='js/change_language.js') }}"></script>
+<script src="{{ url_for('static', filename='js/home_loadiframe.js') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const flashMessage = document.getElementById('flash-message');
+        const flashLinks = document.querySelectorAll('.flash-link');
+        const userMenuButton = document.querySelector('.user-menu button');
+        const userMenuContent = document.querySelector('.user-menu-content');
+
+        document.body.addEventListener('click', function(event) {
+            if (flashMessage.style.display === 'block' && !event.target.closest('a')) {
+                flashMessage.style.display = 'none';
+            }
+
+            if (userMenuContent.classList.contains('show') && !event.target.closest('.user-menu')) {
+                userMenuContent.classList.remove('show');
+            }
+        });
+
+        flashLinks.forEach(link => {
+            link.addEventListener('click', function(event) {
+                event.preventDefault();
+                flashMessage.style.display = 'block';
+            });
+        });
+
+        userMenuButton.addEventListener('click', function(event) {
+            event.stopPropagation();
+            userMenuContent.classList.toggle('show');
+        });
+    });
+</script>
+
+</body>
+</html>

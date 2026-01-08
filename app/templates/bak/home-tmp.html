@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}主页{% endblock %}
+
+{% block content %}
+<div class="welcome-container">
+    <h1>欢迎, {{ current_user.username }}!</h1>
+    <nav>
+      <a href="#" onclick="loadIframe('http://47.238.250.240:9200/CardScraper-html/')">Acchart</a>
+      <a href="#" onclick="loadIframe('https://www.google.com')">Google</a>
+    </nav>
+</div>
+<main>
+    <iframe id="content-frame" src=""></iframe>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+<script>
+    function loadIframe(url) {
+        document.getElementById('content-frame').src = url;
+    }
+</script>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        margin: 0;
+    }
+    .welcome-container {
+        background-color: #f8f9fa;
+        padding: 10px;
+        text-align: center;
+    }
+    main {
+        flex: 1;
+        overflow: hidden;
+    }
+    iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+</style>
+{% endblock %}

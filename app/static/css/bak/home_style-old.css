@@ -1,0 +1,82 @@
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    margin: 0;
+}
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background-color: #f8f9fa;
+}
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+.silver {
+    color: silver;
+}
+.orange {
+    color: orange;
+}
+.language-container, .user-menu {
+    display: inline-block;
+    margin-left: 20px;
+}
+.language-switch button, .user-menu button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-right: 10px;
+}
+.user-menu-content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    border: 1px solid #ccc;
+    padding: 5px;
+    width: 150px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.user-menu-content a {
+    display: block;
+    padding: 5px 10px;
+    text-decoration: none;
+    color: #333;
+}
+.user-menu-content a:hover {
+    background-color: #f1f1f1;
+}
+.user-menu:hover .user-menu-content {
+    display: block;
+}
+.user-info {
+    display: flex;
+    align-items: center;
+}
+.user-info i {
+    margin-right: 8px;
+}
+main {
+    flex: 1;
+    overflow: hidden;
+}
+iframe {
+    width: 100%;
+    height: calc(100vh - 80px); /* Adjusted to account for the header height */
+    border: none;
+}
+nav {
+    text-align: center;
+    padding: 10px;
+    background-color: #f8f9fa;
+}
+
+
+.centered-link {
+    display: flex;
+    justify-content: center;
+    margin-top: 3rem; /* 相当于 mt-3 的效果 */
+}
